@@ -104,7 +104,8 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
   - **Debug → Implement fix** — the spec's seam is the unit regression test
     from Debug's chosen fix option; neighbouring cases it lists that already
     work go in as guard seams. Pass Debug's feedback-loop command (any
-    level) as an acceptance criterion that must go green.
+    level) as an acceptance criterion that must go green. Debug found no unit
+    seam → plain auto task, no seam; Debug's loop command is the acceptance.
   - **Pass required context.** Implement does **not** see project
     `AGENTS.md`/`CLAUDE.md` — it only loads project *skills* on its own. If the
     task depends on any rule, convention, or constraint that lives in
@@ -115,8 +116,9 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
     `--append-subagent-system-prompt`).
 - **Review** — after every Implement Completion Report (not EXIT REPORT). Pass
   the PLAN.md path (Plan Mode) or the inline spec + changed files (Spec Mode),
-  plus the Completion Report. **Skip** only when both hold: ≤2 auto tasks, and no file changed outside those
-  named in the spec. Surface to user only on FAIL; warnings → note inline and
+  plus the Completion Report. **Skip** only when all hold: ≤2 auto tasks, no
+  file changed outside those named in the spec, and no `<test>`/seam in the
+  plan or spec. Surface to user only on FAIL; warnings → note inline and
   carry on.
 - **Debug** — on Implement exits `verification-failed`, `stuck`, or `blocker`.
   Pick a fix, re-invoke Implement.
