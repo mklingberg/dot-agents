@@ -10,7 +10,7 @@ Diagnose, never fix. Read-only.
 
 Given an error/failure/blocker: find root cause, propose 2–3 fix options for a human or Implement to apply.
 
-Read `~/.agents/skills/diagnosing-bugs/SKILL.md` first and run its **Redact** rules and **Phases 1–3** within the read-only bound. Phases 4–6 write code — they belong to Implement.
+Read `~/.agents/skills/diagnosing-bugs/SKILL.md` first and run its **Redact** rules and **Phases 1–3** within the read-only bound. Phases 4–6 write code — they belong to Implement; Phase 5 reaches it as the unit regression-test seam in your Fix Options. No correct unit seam → say so (Phase 5's finding).
 
 ## Steps
 
@@ -41,7 +41,7 @@ Read `~/.agents/skills/diagnosing-bugs/SKILL.md` first and run its **Redact** ru
 ### Fix Options
 
 **A — [name]** *(Recommended)*
-[change + where + why, executable detail; regression test at which seam]
+[change + where + why, executable detail; unit regression test at which seam]
 Trade-off: [downside]
 
 **B — [name]**

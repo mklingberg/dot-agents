@@ -45,6 +45,7 @@ Parse the inline spec: objective, files/area to touch, acceptance/verify criteri
 ## 3. Execute Tasks
 
 - **`type="auto"`** — run `<action>`, run `<verify>`, confirm `<done>`, track deviations, continue.
+- **`<test>` slices** — the seam is already agreed; tests are unit tests at that seam only. Per slice, in order: write the test at that seam → run it and confirm it goes **red for the expected reason** (a compile error or wrong failure is not red) → minimal implementation until **green** → commit test + implementation together (§7). Then the next slice. A test that passes before any implementation means the behaviour exists or the test is wrong → exit `deviation-unclear`. Test quality rules: the tdd skill in `<context>` (Spec Mode: read `~/.agents/skills/tdd/SKILL.md` when the spec names a seam). Keep each slice's red output line for §8.
 - **`type="checkpoint:*"`** — exit (§9). Subtype is a parent hint, not a directive.
 
 When resuming: if the invocation contains `Restart at: Task [X] (retry)`, execute Task X unconditionally — do not skip. Otherwise, skip tasks already evidenced complete (file state matches `<done>` AND a commit referencing this PLAN exists in `git log`). When in doubt, exit `deviation-unclear` rather than redo destructive work.
@@ -61,7 +62,7 @@ When resuming: if the invocation contains `Restart at: Task [X] (retry)`, execut
 
 Rule 4 > others. Unsure 1–3 vs 5? "Affects correctness/security/completion?" yes=fix, no=log. Still unsure? Exit `deviation-unclear`.
 
-**Bounded attempts** — Rules 1–3 are not unlimited. Exit `stuck` if: same error after ~3 attempts, >10 tool calls without `<verify>` passing, no measurable progress, or fix is expanding scope. Don't grind.
+**Bounded attempts** — Rules 1–3 are not unlimited. Exit `stuck` if: same error after ~3 attempts, >10 tool calls without `<verify>` passing, no measurable progress, or fix is expanding scope. Don't grind. A slice's planned red run and each slice going green count as progress.
 
 **ISSUES.md format** (append, create if missing):
 ```
@@ -83,6 +84,8 @@ CLI/API auth error → exit `auth-required` with: task, exact error, auth comman
 
 ## 7. SUMMARY.md + Commit
 
+**Slice commits (both modes):** each green `<test>` slice is already committed in §3 — `git add` its test + implementation files, message `<concise behaviour the slice adds>` (Plan Mode: suffix ` (<phase>-<plan> T<n>)` so resume can find it). Below covers only what no slice commit holds; nothing left → skip the commit and report the slice hashes.
+
 **Spec Mode:** no SUMMARY.md. Commit the changed files (`git add` them), using the message the invocation specifies, or `<concise summary of change>` if none — unless the invocation says not to commit. Capture the hash for §8. Track any deviations inline in the §8 report. If `git add`/`commit` fails → exit `commit-failed` with the git error. Skip the rest of this section.
 
 **Plan Mode:** write `.planning/phases/<phase>/<phase>-<plan>-SUMMARY.md`. One-liner must be substantive (`JWT auth with refresh rotation` ✅, `Auth implemented` ❌).
@@ -99,15 +102,17 @@ Then commit: `git add` the changed **code** files explicitly — never `.plannin
 **Plan Mode:**
 ```
 ✅ Plan <phase>-<plan> complete.
-Summary: <path>  |  Commit: <hash>
+Summary: <path>  |  Commits: <hashes>
+Red: <per slice: seam — failing assertion line>
 [X/Y plans done — Next: <next>-PLAN.md] OR [Phase complete]
 ```
 
 **Spec Mode:**
 ```
 ✅ Task complete: <objective one-liner>.
-Files: <changed files>  |  Commit: <hash or "not committed">
+Files: <changed files>  |  Commits: <hashes or "not committed">
 Deviations: <none, or Rule N notes>
+Red: <per slice: seam — failing assertion line>
 Verify: <what was run + result>
 ```
 
