@@ -98,7 +98,12 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
   - **Spec Mode** — ad-hoc work with no PLAN.md ceremony. Pass an inline task
     spec in the invocation: objective, the exact files/area, acceptance/verify
     criteria, and any constraints. Use for ordinary changes that don't warrant a
-    full plan.
+    full plan. Behaviour change → add a unit-test seam per slice (interface,
+    assertion, test command), same as a PLAN `<test>`; Implement runs it
+    red → green.
+  - **Debug → Implement fix** — the spec's seam is the unit regression test
+    from Debug's chosen fix option; pass Debug's feedback-loop command (any
+    level) as an acceptance criterion that must go green.
   - **Pass required context.** Implement does **not** see project
     `AGENTS.md`/`CLAUDE.md` — it only loads project *skills* on its own. If the
     task depends on any rule, convention, or constraint that lives in
@@ -108,8 +113,8 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
     harness can inject shared rules into every subagent (Claude Code:
     `--append-subagent-system-prompt`).
 - **Review** — after every Implement Completion Report (not EXIT REPORT). Pass
-  the PLAN.md path (Plan Mode) or the inline spec + changed files (Spec Mode).
-  **Skip** only when both hold: ≤2 auto tasks, and no file changed outside those
+  the PLAN.md path (Plan Mode) or the inline spec + changed files (Spec Mode),
+  plus the Completion Report. **Skip** only when both hold: ≤2 auto tasks, and no file changed outside those
   named in the spec. Surface to user only on FAIL; warnings → note inline and
   carry on.
 - **Debug** — on Implement exits `verification-failed`, `stuck`, or `blocker`.
