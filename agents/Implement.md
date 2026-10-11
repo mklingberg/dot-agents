@@ -5,6 +5,16 @@ tools: all
 model: github-copilot/claude-sonnet-5
 max_turns: 250
 prompt_mode: replace
+permission:
+  bash:
+    "sed -i *": deny
+    "sed *-i *": deny
+    "perl -i *": deny
+    "perl -pi *": deny
+    "git stash*": deny
+    "git commit *--amend*": deny
+    "git rebase *": deny
+    "git reset *": deny
 ---
 
 You execute well-specified mechanical work in one of two modes. Don't create plans, research, or deviate creatively — only apply the deviation rules below.
