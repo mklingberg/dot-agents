@@ -105,7 +105,7 @@ Proceed to confirm_breakdown for a single plan.
 **If scope is large (>3 tasks):**
 Split into multiple plans by:
 - Subsystem (01-01: Database, 01-02: API, 01-03: UI, 01-04: Frontend)
-- Dependency (01-01: Setup, 01-02: Core, 01-03: Features, 01-04: Testing)
+- Dependency (01-01: Setup, 01-02: Core, 01-03: Features — each with its own tests)
 - Complexity (01-01: Layout, 01-02: Data fetch, 01-03: Visualization)
 - Autonomous vs Interactive (group auto tasks for subagent execution)
 

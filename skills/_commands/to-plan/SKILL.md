@@ -12,11 +12,12 @@ Do NOT interview the user — context is already established.
 <rules>
 - **2-3 tasks max per PLAN.md.** Split by subsystem or dependency order if more.
 - **Task types:** `auto` = Claude can do it via CLI/API/tool. `checkpoint:human-verify` = Claude did it, human confirms visually. `checkpoint:decision` = human must choose before proceeding.
-- **Testable behaviour → vertical slice.** For a task that builds or fixes behaviour, add one `<test>` per slice: the **seam** (public interface of the unit where the behaviour is observed), the assertion, and the command that runs it. One slice = one behaviour that the slice's implementation makes true: inputs sharing one rule may share a slice (a Theory over null/""/blank), separate rules get separate slices. `<test>` is **unit tests only** — the command filters to that test and runs in seconds. `<verify>` runs that command. Implement owns the red → green loop; `<action>` describes the implementation only.
-- **Guards.** Behaviour that already works and the task must not break (typical in bug fixes: the neighbouring cases) gets `<test seam="…" guard="true" evidence="[file:line, source: own read / Explore / conversation]">`: expected green from the start, no red run, committed with the slice it protects. Mark a guard only on evidence; unsure → leave it unmarked. Implement decides on the code's first run and reclassifies wrong labels itself, so verifying them costs you nothing extra.
+- **Testable behaviour → vertical slice.** For a task that builds or fixes behaviour, add one `<test>` per slice: the **seam** (public interface of the unit where the behaviour is observed), the assertion, and the command that runs it. One slice = one behaviour that the slice's implementation makes true: inputs sharing one rule may share a slice (a Theory over null/""/blank), separate rules get separate slices. `<test>` is **unit tests only** — the command filters to that test and runs in seconds; the tdd skill's integration-test branch doesn't apply here. `<verify>` runs that command. Implement owns the red → green loop; `<action>` describes the implementation only.
+- **Coverage.** Every behaviour named in `<action>` or `<done>` has its own `<test>` or a `<verify>` check. A behaviour with neither belongs in a slice or out of the plan.
+- **Guards.** Behaviour that already works and the task must not break (typical in bug fixes: the neighbouring cases) gets `<test seam="…" guard="true">`: green from the start, no red run. Mark a guard only on evidence you read; unsure → leave it unmarked. Implement decides on the first run; a wrong label costs a `Reclassified:` note, not a stop.
 - **Seams are your call.** Derive each seam from what the conversation agreed: the unit's public boundary the behaviour crosses (handler, validator, domain service, exported function), preferring where the repo's existing unit tests already sit. Behaviour observable only end-to-end (HTTP, DB, UI) gets no `<test>`: put that check in `<verify>`/`<verification>`. Show it in the breakdown (step 4) with a one-line reason when the choice is close — showing is the agreement. Behaviour itself still unclear → the user and you aren't aligned yet: say so and send it back to grilling instead of writing the task.
 - **Non-behavioural tasks** (config, docs, renames, infra) carry no `<test>`.
-- **Assumptions are visible.** Every decision the conversation didn't settle (a signature, where parsing lives, an edge-case rule) goes on an `assumes:` line in the breakdown (step 4) and in the plan's `Decisions made`, so the user can veto it before Implement builds on it.
+- **Assumptions are visible.** Every decision the conversation didn't settle (a signature, where parsing lives, an edge-case rule) goes on an `assumes:` line in the breakdown (step 4) and in the plan's `<decisions>`, so the user can veto it before Implement builds on it.
 - **No asking about path** — determine it and proceed.
 </rules>
 
@@ -75,6 +76,11 @@ type: execute
 Output: [Artifacts created]
 </objective>
 
+<decisions>
+- [Decision settled in the conversation]
+- Assumes: [decision not settled — shown as `assumes:` in the breakdown]
+</decisions>
+
 <execution_context>
 @~/.agents/skills/create-plans/templates/summary.md
 [If any checkpoint tasks:]
@@ -101,8 +107,6 @@ Output: [Artifacts created]
 <inline_context>
 Project: [1-line description]
 Goal: [what this plan works toward]
-Decisions made:
-- [key decision from conversation]
 Relevant files:
 - path/to/file.ext
 </inline_context>

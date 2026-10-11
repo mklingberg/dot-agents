@@ -33,7 +33,7 @@ change itself **is** committed, as a normal repo-hygiene change.
 | BRIEF + ROADMAP created | NO | scratch |
 | PLAN.md created | NO | scratch |
 | SUMMARY.md written | NO | scratch |
-| `<test>` slice green | YES | that slice's test + implementation, one commit |
+| `<test>` slice green | YES | that slice's test + implementation, one commit; plan id in a `Plan:` trailer, never the subject |
 | **Phase completed** | YES | **code only** (whatever no slice commit covered) |
 | Decision worth keeping | YES | the ADR under `docs/adr/` |
 
