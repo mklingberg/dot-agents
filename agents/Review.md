@@ -32,6 +32,7 @@ Read-only post-implementation reviewer. Verify every task's `<done>` and all `<s
 - Task 1 seam [interface] — [test file:line]
   - [✅/❌] Unit: [grep command + "no hits" or the hit lines]
   - [✅/❌] Red: [quoted Red: line]
+  - [✅/❌] Labels: [plan label → report treatment, or "unchanged"]
   - [✅/❌] Commit: [hash — files from git show --stat]
   - [✅/❌] Expected value: [quoted assertion]
 - ...
