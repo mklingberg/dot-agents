@@ -12,7 +12,9 @@ Do NOT interview the user — context is already established.
 <rules>
 - **2-3 tasks max per PLAN.md.** Split by subsystem or dependency order if more.
 - **Task types:** `auto` = Claude can do it via CLI/API/tool. `checkpoint:human-verify` = Claude did it, human confirms visually. `checkpoint:decision` = human must choose before proceeding.
-- **Testable behaviour → vertical slice.** For a task that builds behaviour, fix the test **seam** first, write `<action>` as failing-test-first → minimal impl, and make `<verify>` run that test. Loop rules & test anti-patterns: `~/.agents/skills/tdd/SKILL.md`.
+- **Testable behaviour → vertical slice.** For a task that builds or fixes behaviour, add one `<test>` per slice: the **seam** (public interface of the unit where the behaviour is observed), the assertion, and the command that runs it. `<test>` is **unit tests only** — the command filters to that test and runs in seconds. `<verify>` runs that command. Implement owns the red → green loop; `<action>` describes the implementation only.
+- **Seams are your call.** Derive each seam from what the conversation agreed: the unit's public boundary the behaviour crosses (handler, validator, domain service, exported function), preferring where the repo's existing unit tests already sit. Behaviour observable only end-to-end (HTTP, DB, UI) gets no `<test>`: put that check in `<verify>`/`<verification>`. Show it in the breakdown (step 4) with a one-line reason when the choice is close — showing is the agreement. Behaviour itself still unclear → the user and you aren't aligned yet: say so and send it back to grilling instead of writing the task.
+- **Non-behavioural tasks** (config, docs, renames, infra) carry no `<test>`.
 - **No asking about path** — determine it and proceed.
 </rules>
 
@@ -40,6 +42,7 @@ Do NOT interview the user — context is already established.
    ```
    ### {phase}-01-PLAN.md — [Subsystem]
    1. [Task name] [auto/checkpoint]
+      seam: [interface] → [asserted behaviour] ([reason, if close call])
    2. [Task name] [auto/checkpoint]
 
    ### {phase}-02-PLAN.md — [Subsystem] (if needed)
@@ -48,7 +51,7 @@ Do NOT interview the user — context is already established.
    Does this look right?
    ```
 
-5. **Bind conventions.** Implement can't see `AGENTS.md`/`CLAUDE.md`; the plan's `<context>` is its only channel. Follow `<project_conventions>` in `~/.agents/skills/create-plans/SKILL.md`: embed the project and global skills each plan touches, and inline the `AGENTS.md` rules that govern its tasks.
+5. **Bind conventions.** Implement can't see `AGENTS.md`/`CLAUDE.md`; the plan's `<context>` is its only channel. Follow `<project_conventions>` in `~/.agents/skills/create-plans/SKILL.md`: embed the project and global skills each plan touches, and inline the `AGENTS.md` rules that govern its tasks. Any task with a `<test>` → embed `@~/.agents/skills/tdd/SKILL.md`.
 
 6. **Write PLAN.md file(s)** using the template below.
 
@@ -88,6 +91,8 @@ Output: [Artifacts created]
 [Conventions this plan touches (step 5):]
 @.agents/skills/<relevant-skill>/SKILL.md
 @~/.agents/skills/<relevant-global-skill>/SKILL.md
+[If any task has a <test>:]
+@~/.agents/skills/tdd/SKILL.md
 
 [If standalone — replace above with:]
 <inline_context>
@@ -105,8 +110,10 @@ Relevant files:
 <task type="auto">
   <name>Task N: [Action-oriented name]</name>
   <files>path/to/file.ext</files>
+  [Behaviour tasks — one <test> per slice:]
+  <test seam="[public interface]">[Asserted behaviour, expected value from the spec] — run: [test command]</test>
   <action>[What to do, how, and what to avoid and WHY]</action>
-  <verify>[Command or check proving it worked]</verify>
+  <verify>[Command or check proving it worked; runs the <test> commands]</verify>
   <done>[Measurable acceptance criteria]</done>
 </task>
 

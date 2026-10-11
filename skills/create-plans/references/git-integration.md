@@ -33,7 +33,8 @@ change itself **is** committed, as a normal repo-hygiene change.
 | BRIEF + ROADMAP created | NO | scratch |
 | PLAN.md created | NO | scratch |
 | SUMMARY.md written | NO | scratch |
-| **Phase completed** | YES | **code only** |
+| `<test>` slice green | YES | that slice's test + implementation, one commit |
+| **Phase completed** | YES | **code only** (whatever no slice commit covered) |
 | Decision worth keeping | YES | the ADR under `docs/adr/` |
 
 Never `git add .planning/`. Not at initialization, not at phase completion, not at

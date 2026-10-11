@@ -58,6 +58,16 @@ Must be executable - a command, a test, an observable behavior.
 
 Should be testable without subjective judgment.
 </field>
+
+<field name="test" optional="true">
+**What it is**: One red → green slice for a behaviour task: the seam, the assertion, the command. Unit tests only. Repeat per slice.
+
+**Good**: `<test seam="CreateInvoiceHandler.Handle">duplicate ref → DuplicateReference error — run: dotnet test --filter CreateInvoiceHandlerTests</test>`
+
+**Bad**: `<test seam="POST /api/invoices">` (integration level — belongs in `<verify>`), `<test seam="InvoiceRepository.Insert">` for handler behaviour (internal collaborator), "add tests"
+
+Why it's in the plan: the seam is a judgement call made while the user is still in the conversation; Implement can't ask. Showing it in the breakdown is the agreement. Picking rules: `to-plan` `<rules>`.
+</field>
 </task_anatomy>
 
 <task_types>
