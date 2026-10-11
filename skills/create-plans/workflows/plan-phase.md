@@ -132,6 +132,7 @@ Here's the proposed breakdown for Phase [X]:
 ### Tasks (single plan: {phase}-01-PLAN.md)
 1. [Task name] - [brief description] [type: auto/checkpoint]
    seam: [interface] → [asserted behaviour] ([reason, if close call])
+   assumes: [decision not settled in the conversation] (omit if none)
 2. [Task name] - [brief description] [type: auto/checkpoint]
 [3. [Task name] - [brief description] [type: auto/checkpoint]] (optional 3rd task if small)
 

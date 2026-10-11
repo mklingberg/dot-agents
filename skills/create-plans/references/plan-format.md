@@ -64,7 +64,9 @@ Should be testable without subjective judgment.
 
 **Good**: `<test seam="CreateInvoiceHandler.Handle">duplicate ref → DuplicateReference error — run: dotnet test --filter CreateInvoiceHandlerTests</test>`
 
-**Bad**: `<test seam="POST /api/invoices">` (integration level — belongs in `<verify>`), `<test seam="InvoiceRepository.Insert">` for handler behaviour (internal collaborator), "add tests"
+**Bad**: `<test seam="POST /api/invoices">` (integration level — belongs in `<verify>`), `<test seam="InvoiceRepository.Insert">` for handler behaviour (internal collaborator), one `<test>` bundling separate rules (dedup + validation + formatting), "add tests"
+
+**Guard**: `<test seam="CreateInvoiceHandler.Handle" guard="true">unique ref → created — run: …</test>` — already-working behaviour the change must keep; green from the start.
 
 Why it's in the plan: the seam is a judgement call made while the user is still in the conversation; Implement can't ask. Showing it in the breakdown is the agreement. Picking rules: `to-plan` `<rules>`.
 </field>

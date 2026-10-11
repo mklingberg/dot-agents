@@ -12,9 +12,11 @@ Do NOT interview the user — context is already established.
 <rules>
 - **2-3 tasks max per PLAN.md.** Split by subsystem or dependency order if more.
 - **Task types:** `auto` = Claude can do it via CLI/API/tool. `checkpoint:human-verify` = Claude did it, human confirms visually. `checkpoint:decision` = human must choose before proceeding.
-- **Testable behaviour → vertical slice.** For a task that builds or fixes behaviour, add one `<test>` per slice: the **seam** (public interface of the unit where the behaviour is observed), the assertion, and the command that runs it. `<test>` is **unit tests only** — the command filters to that test and runs in seconds. `<verify>` runs that command. Implement owns the red → green loop; `<action>` describes the implementation only.
+- **Testable behaviour → vertical slice.** For a task that builds or fixes behaviour, add one `<test>` per slice: the **seam** (public interface of the unit where the behaviour is observed), the assertion, and the command that runs it. One slice = one behaviour that the slice's implementation makes true: inputs sharing one rule may share a slice (a Theory over null/""/blank), separate rules get separate slices. `<test>` is **unit tests only** — the command filters to that test and runs in seconds. `<verify>` runs that command. Implement owns the red → green loop; `<action>` describes the implementation only.
+- **Guards.** Behaviour that already works and the task must not break (typical in bug fixes: the neighbouring cases) gets `<test seam="…" guard="true">`: expected green from the start, no red run, committed with the slice it protects. Unmarked slices must go red first.
 - **Seams are your call.** Derive each seam from what the conversation agreed: the unit's public boundary the behaviour crosses (handler, validator, domain service, exported function), preferring where the repo's existing unit tests already sit. Behaviour observable only end-to-end (HTTP, DB, UI) gets no `<test>`: put that check in `<verify>`/`<verification>`. Show it in the breakdown (step 4) with a one-line reason when the choice is close — showing is the agreement. Behaviour itself still unclear → the user and you aren't aligned yet: say so and send it back to grilling instead of writing the task.
 - **Non-behavioural tasks** (config, docs, renames, infra) carry no `<test>`.
+- **Assumptions are visible.** Every decision the conversation didn't settle (a signature, where parsing lives, an edge-case rule) goes on an `assumes:` line in the breakdown (step 4) and in the plan's `Decisions made`, so the user can veto it before Implement builds on it.
 - **No asking about path** — determine it and proceed.
 </rules>
 
@@ -43,6 +45,7 @@ Do NOT interview the user — context is already established.
    ### {phase}-01-PLAN.md — [Subsystem]
    1. [Task name] [auto/checkpoint]
       seam: [interface] → [asserted behaviour] ([reason, if close call])
+      assumes: [decision not settled in the conversation] (omit if none)
    2. [Task name] [auto/checkpoint]
 
    ### {phase}-02-PLAN.md — [Subsystem] (if needed)
@@ -110,7 +113,7 @@ Relevant files:
 <task type="auto">
   <name>Task N: [Action-oriented name]</name>
   <files>path/to/file.ext</files>
-  [Behaviour tasks — one <test> per slice:]
+  [Behaviour tasks — one <test> per slice, guard="true" for already-working behaviour:]
   <test seam="[public interface]">[Asserted behaviour, expected value from the spec] — run: [test command]</test>
   <action>[What to do, how, and what to avoid and WHY]</action>
   <verify>[Command or check proving it worked; runs the <test> commands]</verify>
