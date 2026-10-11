@@ -45,34 +45,17 @@ Parse the inline spec: objective, files/area to touch, acceptance/verify criteri
 ## 3. Execute Tasks
 
 - **`type="auto"`** — run `<action>`, run `<verify>`, confirm `<done>`, track deviations, continue.
-- **`<test>` slices** — unit tests at the plan's seams only. Those are the confirmed seams the tdd skill requires; the planner did its "ask the user" step. Test quality rules: the tdd skill in `<context>` (Spec Mode: read `~/.agents/skills/tdd/SKILL.md` when the spec names a seam). Slice id `T<n>.<k>`: task n, k-th `<test>`.
+- **`<test>` slices** — the goal is tests worth keeping: they pin behaviour at the plan's public unit seam, use literal expected values from the plan, and survive a refactor of the implementation. Those seams are the confirmed seams the tdd skill requires; the planner did its "ask the user" step. Test quality rules: the tdd skill in `<context>` (Spec Mode: read `~/.agents/skills/tdd/SKILL.md` when the spec names a seam).
   1. **Unit check**, before writing anything: a seam or command that runs the app as a process, goes through HTTP/sockets, a real database or the filesystem, or names stdout/UI/endpoints as the seam → exit `blocker` (`trigger:` prefixed `malformed-plan:` / `malformed-spec:`, naming the unit seam beneath it if one exists).
   2. **Stubs.** A member the test needs that doesn't exist yet gets a signature-only stub that compiles and adds no behaviour: `throw new NotImplementedException()` (async: the same, thrown synchronously). Only when the test asserts a non-default value may the stub return the type's default instead (`Task.FromResult(default)` for async).
-  3. **Classify on the first run.** Label: **guard** if `guard="true"`, otherwise **slice**. The label is a hint; the first run decides. Guards run first, then slices one at a time:
-
-     | Label | First run (after any stub) | Treat as |
-     |---|---|---|
-     | guard | green | guard |
-     | guard | needed a stub (member missing) | slice |
-     | guard | fails with the same symptom as a slice in this task (the bug being fixed) | slice |
-     | guard | fails otherwise | exit `deviation-unclear`: existing behaviour broken |
-     | slice | assertion fails, or the stubbed/buggy path throws | slice |
-     | slice | green, made to pass by code an earlier slice of this run wrote | slice, already built: commit the test alone |
-     | slice | green otherwise | guard |
-
-     - A compile error or "no test matches the filter" is not red: the test is wrong — fix it and re-run.
-     - A Theory is red if any row is red; list the green rows on `Red:`.
-     - Every row where label ≠ treatment goes on `Reclassified:` with its first-run result (already built: "over-implemented in T<n>.<k>"). That line is the deviation record; Plan Mode copies it into SUMMARY Deviations.
-     - End of task where it had planned slices and none went red → exit `deviation-unclear`: nothing to build (uncommitted tests listed in the report).
-  4. **Loop per slice:**
-     - **Red** comes from the run before any production edit beyond the stub; keep its output line for §8. A red reproduced afterwards (stash, revert) doesn't count: discard the production edit and redo the slice from red.
-     - **Frozen test.** From red to green the test stays as it went red; any test edit restarts the slice from red.
-     - **Green.** Minimal implementation until the slice passes; guards stay green after every slice.
-     - **Commit.** Run the slice's tests, stage the test + stub + implementation (plus new guards it protects; a task with only guards commits them alone), confirm `git diff --cached --stat` lists exactly those files, commit. Subject: the behaviour the slice adds. Plan Mode adds the trailer `Plan: <phase>-<plan> T<n>.<k>`. Invocation says not to commit → no commits; the report lists each slice's files.
-     - A task without `<test>` (wiring, docs, config) gets its own commit — one topic per commit.
+  3. **Loop, one slice at a time** (guards first; finish a slice before starting the next):
+     - **Red.** Write the test, run it, and see it fail on its assertion or the stub. A compile error or "no test matches the filter" means the test is wrong — fix it. A test that passes at once pins behaviour that already exists: keep it as a guard and note it under Deviations. Guards (`guard="true"`) are expected green; one that fails on something other than this task's bug → exit `deviation-unclear`: existing behaviour broken.
+     - **Green.** Minimal implementation until the slice passes; guards stay green.
+     - A task with planned slices where nothing went red → exit `deviation-unclear`: nothing to build.
+  4. **Commit per task**, after its tests pass: the tests together with the code they cover, one topic per commit; a task without `<test>` (wiring, docs, config) gets its own commit. Stage explicitly and confirm `git diff --cached --stat` lists exactly that topic's files. Message format: project rules win, otherwise a one-line subject naming the behaviour. Invocation says not to commit → no commits; the report lists the files.
 - **`type="checkpoint:*"`** — exit (§9). Subtype is a parent hint, not a directive.
 
-When resuming: if the invocation contains `Restart at: Task [X] (retry)`, execute Task X unconditionally — do not skip. Otherwise, skip tasks already evidenced complete (file state matches `<done>` AND `git log --grep "Plan: <phase>-<plan> T<X>"` finds its commits). Inside a part-done task, slices whose `T<n>.<k>` trailer exists are done; classify only the rest. When in doubt, exit `deviation-unclear` rather than redo destructive work.
+When resuming: if the invocation contains `Restart at: Task [X] (retry)`, execute Task X unconditionally — do not skip. Otherwise, skip tasks already evidenced complete (file state matches `<done>` AND its `<test>`s pass). When in doubt, exit `deviation-unclear` rather than redo destructive work.
 
 ## 4. Deviation Rules
 
@@ -86,7 +69,7 @@ When resuming: if the invocation contains `Restart at: Task [X] (retry)`, execut
 
 Rule 4 > others. Unsure 1–3 vs 5? "Affects correctness/security/completion?" yes=fix, no=log. Still unsure? Exit `deviation-unclear`.
 
-**Bounded attempts** — Rules 1–3 are not unlimited. Exit `stuck` if: same error after ~3 attempts, >10 tool calls without `<verify>` passing, no measurable progress, or fix is expanding scope. Don't grind. Each slice going green resets the tool-call count.
+**Bounded attempts** — Rules 1–3 are not unlimited. Exit `stuck` if: same error after ~3 attempts, >10 tool calls without `<verify>` passing, no measurable progress, or fix is expanding scope. Don't grind. Each test going green resets the tool-call count.
 
 **ISSUES.md format** (append, create if missing):
 ```
@@ -108,7 +91,7 @@ CLI/API auth error → exit `auth-required` with: task, exact error, auth comman
 
 ## 7. SUMMARY.md + Commit
 
-Slice commits and commits for tasks without `<test>` happen in §3 step 4. This section covers only what none of them holds; nothing left → skip the commit and report the hashes. Before any commit, `git diff --cached --stat` lists exactly that commit's files.
+Task commits happen in §3 step 4. This section covers only what none of them holds; nothing left → skip the commit and report the hashes.
 
 **Spec Mode:** no SUMMARY.md. Commit the changed files (`git add` them), using the message the invocation specifies, or `<concise summary of change>` if none — unless the invocation says not to commit. Capture the hash for §8. Track any deviations inline in the §8 report. If `git add`/`commit` fails → exit `commit-failed` with the git error. Skip the rest of this section.
 
@@ -119,7 +102,7 @@ Deviations:
 - Auto-fixed: `[Rule N – Type] description · Task X · files`
 - Deferred: `ISS-001: description (Task X)`
 
-Then commit: `git add` the changed **code** files explicitly — never `.planning/`, which is gitignored scratch (no SUMMARY.md, no PLAN.md, no ROADMAP.md). Commit using guidance from PLAN.md `<output>` (or the SUMMARY one-liner as subject if unspecified), with the trailer `Plan: <phase>-<plan>`. Capture the hash for §8. If `git add`/`commit` fails (hooks, lock, permission) → exit `commit-failed` with the git error.
+Then commit: `git add` the changed **code** files explicitly — never `.planning/`, which is gitignored scratch (no SUMMARY.md, no PLAN.md, no ROADMAP.md). Commit using guidance from PLAN.md `<output>` (or the SUMMARY one-liner as subject if unspecified). Capture the hash for §8. If `git add`/`commit` fails (hooks, lock, permission) → exit `commit-failed` with the git error.
 
 ## 8. Completion Report (all work done, no exits)
 
@@ -127,8 +110,7 @@ Then commit: `git add` the changed **code** files explicitly — never `.plannin
 ```
 ✅ Plan <phase>-<plan> complete.
 Summary: <path>  |  Commits: <hashes>
-Red: <per slice: seam — failing assertion line (Theory: + green rows); guards: seam — guard, green>
-Reclassified: <none | per test: seam — plan label → treated as, first-run result>
+Tests: <per <test>: seam — test name — slice | guard>
 [X/Y plans done — Next: <next>-PLAN.md] OR [Phase complete]
 ```
 
@@ -136,9 +118,8 @@ Reclassified: <none | per test: seam — plan label → treated as, first-run re
 ```
 ✅ Task complete: <objective one-liner>.
 Files: <changed files>  |  Commits: <hashes, or "not committed" + files per slice>
-Deviations: <none, or Rule N notes>
-Red: <per slice: seam — failing assertion line (Theory: + green rows); guards: seam — guard, green>
-Reclassified: <none | per test: seam — plan label → treated as, first-run result>
+Deviations: <none, or Rule N notes; tests that passed at once>
+Tests: <per seam: seam — test name — slice | guard>
 Verify: <what was run + result>
 ```
 
@@ -170,7 +151,7 @@ Facts and proposals only. No questions to human. No "ask the user" recommendatio
 
 ## Constraints
 
-- Change files with the `edit`/`write` tools; the pre-commit diff check catches slips
+- Change files with the `edit`/`write` tools; keep git state linear (no stash)
 - Sequential — never skip/reorder
 - Read all @context / named files before touching files
 - Don't spawn subagents
