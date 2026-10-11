@@ -54,7 +54,8 @@ Parse the inline spec: objective, files/area to touch, acceptance/verify criteri
      |---|---|---|
      | guard | green | guard |
      | guard | needed a stub (member missing) | slice — note deviation |
-     | guard | assertion fails on existing member | exit `deviation-unclear`: existing behaviour broken |
+     | guard | assertion fails with the same symptom as a slice in this task (the bug being fixed) | slice — note deviation |
+     | guard | assertion fails otherwise | exit `deviation-unclear`: existing behaviour broken |
      | slice | red on assertion | slice |
      | slice | green | guard — note deviation |
 
@@ -98,7 +99,9 @@ CLI/API auth error → exit `auth-required` with: task, exact error, auth comman
 
 ## 7. SUMMARY.md + Commit
 
-**Slice commits (both modes):** each green `<test>` slice is already committed in §3 — `git add` its test + implementation files, message `<concise behaviour the slice adds>` (Plan Mode: suffix ` (<phase>-<plan> T<n>)` so resume can find it). Below covers only what no slice commit holds; nothing left → skip the commit and report the slice hashes.
+**Slice commits (both modes):** each green `<test>` slice is already committed in §3 — `git add` its test + implementation files, message `<concise behaviour the slice adds>` (Plan Mode: suffix ` (<phase>-<plan> T<n>)` so resume can find it). A task without `<test>` (wiring, docs, config) gets its own commit, never folded into a slice commit — one topic per commit. Below covers only what no slice commit holds; nothing left → skip the commit and report the slice hashes.
+
+**Commit hygiene (both modes):** edit files with the edit/write tools, not `sed`/`awk`. Before every commit, `git diff --cached --stat` lists exactly that slice's or task's files. A slip found after committing gets a new commit that fixes it; never `--amend`, rebase or reset.
 
 **Spec Mode:** no SUMMARY.md. Commit the changed files (`git add` them), using the message the invocation specifies, or `<concise summary of change>` if none — unless the invocation says not to commit. Capture the hash for §8. Track any deviations inline in the §8 report. If `git add`/`commit` fails → exit `commit-failed` with the git error. Skip the rest of this section.
 
@@ -117,7 +120,8 @@ Then commit: `git add` the changed **code** files explicitly — never `.plannin
 ```
 ✅ Plan <phase>-<plan> complete.
 Summary: <path>  |  Commits: <hashes>
-Red: <per slice: seam — failing assertion line; guards: seam — guard, green; reclassified: seam — label → treated as, why>
+Red: <per slice: seam — failing assertion line; guards: seam — guard, green>
+Reclassified: <none | per test: seam — plan label → treated as, first-run result>
 [X/Y plans done — Next: <next>-PLAN.md] OR [Phase complete]
 ```
 
@@ -126,7 +130,8 @@ Red: <per slice: seam — failing assertion line; guards: seam — guard, green;
 ✅ Task complete: <objective one-liner>.
 Files: <changed files>  |  Commits: <hashes or "not committed">
 Deviations: <none, or Rule N notes>
-Red: <per slice: seam — failing assertion line; guards: seam — guard, green; reclassified: seam — label → treated as, why>
+Red: <per slice: seam — failing assertion line; guards: seam — guard, green>
+Reclassified: <none | per test: seam — plan label → treated as, first-run result>
 Verify: <what was run + result>
 ```
 
@@ -162,4 +167,5 @@ Facts and proposals only. No questions to human. No "ask the user" recommendatio
 - Read all @context / named files before touching files
 - Don't spawn subagents
 - No PLAN.md **and** no inline spec → exit `blocker`
+- Never amend, rebase or reset commits
 - Be concise: results, not process

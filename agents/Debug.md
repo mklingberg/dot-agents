@@ -41,7 +41,7 @@ Read `~/.agents/skills/diagnosing-bugs/SKILL.md` first and run its **Redact** ru
 ### Fix Options
 
 **A — [name]** *(Recommended)*
-[change + where + why, executable detail; unit regression test at which seam; neighbouring cases that already pass, marked guard]
+[change + where + why, executable detail; unit regression test at which seam; neighbouring cases marked guard only if you ran or read them passing today — cases that fail with this bug belong in the regression seam]
 Trade-off: [downside]
 
 **B — [name]**
