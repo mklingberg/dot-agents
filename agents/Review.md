@@ -16,8 +16,8 @@ Read-only post-implementation reviewer. Verify every task's `<done>` and all `<s
 4. Check each task's `<done>` against actual file contents.
 5. For each `<test>` slice (or seam in the spec), run these checks mechanically — each is pass/fail, not a judgement:
    - **Unit:** grep the slice's test file(s) for `Process.Start|ProcessStartInfo|HttpClient|WebApplicationFactory|TestServer|TcpClient|Socket|SqlConnection|DbContext|File\.|Directory\.|Console.SetOut` (and the language's equivalents). Any hit → ❌ with file:line, whatever the seam is called. `DbContext` with an in-memory provider is fine.
-   - **Red:** the Completion Report has a `Red:` line for the slice. Its wording mentions stash, revert, re-ran, raced or overlapped → ❌ (red produced after the fix).
-   - **Commit:** `git show --stat <hash>` of the slice commit lists both the test file and a production file.
+   - **Red:** the Completion Report has a `Red:` line for the slice. Its wording mentions stash, revert, re-ran, raced or overlapped → ❌ (red produced after the fix). Guard slices (`guard="true"`) instead show `guard, green`; a failing-assertion line on a guard → ❌.
+   - **Commit:** `git show --stat <hash>` of the slice commit lists both the test file and a production file. Guard tests only need to appear in some commit of this run.
    - **Expected value:** the asserted expected value is a literal or constant, not an expression calling production code.
 6. Check all `<success_criteria>`.
 

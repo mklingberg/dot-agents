@@ -102,7 +102,8 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
     assertion, test command), same as a PLAN `<test>`; Implement runs it
     red → green.
   - **Debug → Implement fix** — the spec's seam is the unit regression test
-    from Debug's chosen fix option; pass Debug's feedback-loop command (any
+    from Debug's chosen fix option; neighbouring cases it lists that already
+    work go in as guard seams. Pass Debug's feedback-loop command (any
     level) as an acceptance criterion that must go green.
   - **Pass required context.** Implement does **not** see project
     `AGENTS.md`/`CLAUDE.md` — it only loads project *skills* on its own. If the

@@ -45,7 +45,7 @@ Parse the inline spec: objective, files/area to touch, acceptance/verify criteri
 ## 3. Execute Tasks
 
 - **`type="auto"`** — run `<action>`, run `<verify>`, confirm `<done>`, track deviations, continue.
-- **`<test>` slices** — the seam is already agreed; tests are unit tests at that seam only. First check each slice is unit-level: a seam or command that runs the app as a process, goes through HTTP/sockets, a real database or the filesystem, or names stdout/UI/endpoints as the seam → exit `blocker` before writing anything (`trigger:` prefixed `malformed-plan:` / `malformed-spec:`, naming the unit seam beneath it if one exists). Per slice, in order: write the test at that seam → run it and confirm it goes **red for the expected reason** (a compile error or wrong failure is not red) → only then edit production files: minimal implementation until **green** → commit test + implementation together (§7). Then the next slice. A test that passes before any implementation means the behaviour exists or the test is wrong → exit `deviation-unclear`. Test quality rules: the tdd skill in `<context>` (Spec Mode: read `~/.agents/skills/tdd/SKILL.md` when the spec names a seam). Keep each slice's red output line for §8; it must come from the run before any production edit — a red reproduced afterwards (stash, revert) doesn't count: discard the production edit and redo the slice from red.
+- **`<test>` slices** — the seam is already agreed; tests are unit tests at that seam only. First check each slice is unit-level: a seam or command that runs the app as a process, goes through HTTP/sockets, a real database or the filesystem, or names stdout/UI/endpoints as the seam → exit `blocker` before writing anything (`trigger:` prefixed `malformed-plan:` / `malformed-spec:`, naming the unit seam beneath it if one exists). Per slice, in order: write the test at that seam → run it and confirm it goes **red for the expected reason** (a compile error or wrong failure is not red) → only then edit production files: minimal implementation until **green** → commit test + implementation together (§7). Then the next slice. A test that passes before any implementation means the behaviour exists or the test is wrong → exit `deviation-unclear`. **Guards** (`guard="true"`, or a spec seam marked guard) are the exception: write them first, before any red slice, and they must be green from the start (a red guard means the guarded behaviour is already broken → exit `deviation-unclear`); they stay green after every slice and are committed with the slice they protect (alone if the task has no other slice). Test quality rules: the tdd skill in `<context>` (Spec Mode: read `~/.agents/skills/tdd/SKILL.md` when the spec names a seam). Keep each slice's red output line for §8; it must come from the run before any production edit — a red reproduced afterwards (stash, revert) doesn't count: discard the production edit and redo the slice from red.
 - **`type="checkpoint:*"`** — exit (§9). Subtype is a parent hint, not a directive.
 
 When resuming: if the invocation contains `Restart at: Task [X] (retry)`, execute Task X unconditionally — do not skip. Otherwise, skip tasks already evidenced complete (file state matches `<done>` AND a commit referencing this PLAN exists in `git log`). When in doubt, exit `deviation-unclear` rather than redo destructive work.
@@ -103,7 +103,7 @@ Then commit: `git add` the changed **code** files explicitly — never `.plannin
 ```
 ✅ Plan <phase>-<plan> complete.
 Summary: <path>  |  Commits: <hashes>
-Red: <per slice: seam — failing assertion line>
+Red: <per slice: seam — failing assertion line; guards: seam — guard, green>
 [X/Y plans done — Next: <next>-PLAN.md] OR [Phase complete]
 ```
 
@@ -112,7 +112,7 @@ Red: <per slice: seam — failing assertion line>
 ✅ Task complete: <objective one-liner>.
 Files: <changed files>  |  Commits: <hashes or "not committed">
 Deviations: <none, or Rule N notes>
-Red: <per slice: seam — failing assertion line>
+Red: <per slice: seam — failing assertion line; guards: seam — guard, green>
 Verify: <what was run + result>
 ```
 
