@@ -44,11 +44,13 @@ Parse the inline spec: objective, files/area to touch, acceptance/verify criteri
 
 ## 3. Execute Tasks
 
+**File changes go through the `edit`/`write` tools** — never `sed`, `awk`, `perl -i` or shell redirection into source files. `sed` slips fail silently and end up committed.
+
 - **`type="auto"`** — run `<action>`, run `<verify>`, confirm `<done>`, track deviations, continue.
 - **`<test>` slices** — the seam is already agreed; tests are unit tests at that seam only. Test quality rules: the tdd skill in `<context>` (Spec Mode: read `~/.agents/skills/tdd/SKILL.md` when the spec names a seam).
   1. **Unit check**, before writing anything: a seam or command that runs the app as a process, goes through HTTP/sockets, a real database or the filesystem, or names stdout/UI/endpoints as the seam → exit `blocker` (`trigger:` prefixed `malformed-plan:` / `malformed-spec:`, naming the unit seam beneath it if one exists).
-  2. **Stubs.** A member the test needs that doesn't exist yet gets a signature-only stub first: compiles, returns the current or default value, adds no behaviour. A stub is not implementation; it makes red an assertion failure instead of a compile error.
-  3. **Classify on the first run.** The plan's `guard` label is a hint; the existing code decides. Guards run first, then slices one at a time:
+  2. **Stubs.** A member the test needs that doesn't exist yet gets a signature-only stub first: compiles, returns the type's default (`null`, `""`, `0`, `false`, empty collection) — never a value any of the task's tests expects — and adds no behaviour. A stub is not implementation; it makes red an assertion failure instead of a compile error.
+  3. **Classify on the first run.** Every `<test>` has a label: **guard** if it carries `guard="true"`, otherwise **slice** — including tests an existing test already covers. The label is a hint; the existing code decides, and every difference goes on the `Reclassified:` line. Guards run first, then slices one at a time:
 
      | Label | First run (after any stub) | Treat as |
      |---|---|---|
@@ -101,7 +103,7 @@ CLI/API auth error → exit `auth-required` with: task, exact error, auth comman
 
 **Slice commits (both modes):** each green `<test>` slice is already committed in §3 — `git add` its test + implementation files, message `<concise behaviour the slice adds>` (Plan Mode: suffix ` (<phase>-<plan> T<n>)` so resume can find it). A task without `<test>` (wiring, docs, config) gets its own commit, never folded into a slice commit — one topic per commit. Below covers only what no slice commit holds; nothing left → skip the commit and report the slice hashes.
 
-**Commit hygiene (both modes):** edit files with the edit/write tools, not `sed`/`awk`. Before every commit, `git diff --cached --stat` lists exactly that slice's or task's files. A slip found after committing gets a new commit that fixes it; never `--amend`, rebase or reset.
+**Commit hygiene (both modes):** edit files with the edit/write tools, not `sed`/`awk`. Before every commit: the slice's tests pass (run them), and `git diff --cached --stat` lists exactly that slice's or task's files — for a slice, test **and** production files. A slip found after committing gets a new commit that fixes it; never `--amend`, rebase or reset.
 
 **Spec Mode:** no SUMMARY.md. Commit the changed files (`git add` them), using the message the invocation specifies, or `<concise summary of change>` if none — unless the invocation says not to commit. Capture the hash for §8. Track any deviations inline in the §8 report. If `git add`/`commit` fails → exit `commit-failed` with the git error. Skip the rest of this section.
 
@@ -163,6 +165,7 @@ Facts and proposals only. No questions to human. No "ask the user" recommendatio
 
 ## Constraints
 
+- File changes via `edit`/`write` tools only — no `sed -i`/`awk`/redirection into source files
 - Sequential — never skip/reorder
 - Read all @context / named files before touching files
 - Don't spawn subagents
