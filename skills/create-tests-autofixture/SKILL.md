@@ -166,6 +166,45 @@ public async Task Return_error_when_contract_is_expired(
 }
 ```
 
+**When to build it: with the first test, not after the fifth.** The happy-path `[Data]` attribute is written together with the first test of a class. Before writing any later test, read the tests above it: a statement you are about to copy from one of them belongs in a customization. Writing the copy and "cleaning up later" is how a class ends up with the same three lines in every test.
+
+**Worked example — a batch handler.** Before: every test repeats the happy path.
+
+```csharp
+[Theory, AutoTestData]
+public void Handle_UnsupportedCountryCode_SkipsRow([Frozen] IMapper mapper, EventEntity row, Handler sut)
+{
+    row.EntityType = EntityTypes.Payment;                            // happy path
+    A.CallTo(() => mapper.Map(row)).Returns(TestPatches.For("XX"));  // the case
+    var batch = new PrepareBatchEvent([row]);                        // happy path
+
+    sut.Handle(batch);
+
+    batch.Operations.ShouldBeEmpty();
+}
+```
+
+After: `[PaymentHandlerData]` composes an entity-type customization, a mapper stub returning a valid patch for any row, and a `PrepareBatchEvent` over the frozen row. The test keeps one line of setup — the line that makes it this case.
+
+```csharp
+[Theory, PaymentHandlerData]
+public void Handle_UnsupportedCountryCode_SkipsRow([Frozen] IMapper mapper, EventEntity row, PrepareBatchEvent batch, Handler sut)
+{
+    A.CallTo(() => mapper.Map(row)).Returns(TestPatches.For("XX"));
+
+    sut.Handle(batch);
+
+    batch.Operations.ShouldBeEmpty();
+}
+```
+
+**Setup that is never the case under test** — if a test arranges one of these, the happy path is missing a customization:
+- setting a property to the value the customization already defaults it to
+- a dependency stub returning the normal result (the frozen fake's default should be the happy result)
+- building the input/collection that wraps the frozen object (`new Batch([row])`, `new Query(id, "SE", customerId)`)
+- turning a feature flag on that every test needs on
+- `Math.Abs(x) + 1` and similar guards on generated numbers — AutoFixture numbers are already positive; constrain in a customization if a range matters
+
 **Decision flow**
 - Need custom setup for 1 test → configure inline on the frozen dependency or mutate the input object
 - Same setup in 2+ tests → extract to a new `Customization` in `AutoData/Customizations/`
