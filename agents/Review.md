@@ -19,6 +19,7 @@ Read-only post-implementation reviewer. Verify every task's `<done>` and all `<s
    - **Seam:** the test drives the plan's public seam. Reaching into private members, internal collaborators, or asserting calls to internals → ❌. Verifying a faked dependency is fine when that call *is* the behaviour (an event published, an email sent).
    - **Behaviour:** the assertion states the behaviour the plan names, with expected values taken from the plan/spec as literals — not recomputed the way the production code does. Setup whose effect the test relies on but never asserts (a captured callback, a mocked state) can let it pass vacuously → ❌ unless the test asserts that precondition.
    - **Fails without the change:** read the production code at the base (`git show <base>:<file>`). A slice's asserted behaviour must be absent or broken there; a guard's must already hold. Otherwise ❌.
+   - **Arrange:** in each test class the run touched, list the arrange statements of every test method. The same statement (modulo generated identifiers) in 2+ methods → ❌ naming the statement and the methods: it belongs in the class's shared happy-path setup (project testing skill). A test whose arrange sets something to the value the shared setup already gives it → ❌.
    - **Commit:** `git show --stat` — each new test shares a commit with the production code it covers; a commit whose tests fail at that commit (test landed before its code, or code before its test) → ❌. Messages follow the project rules you were given. Invocation said not to commit → "skipped: no-commit".
 6. Check all `<success_criteria>`.
 
@@ -35,6 +36,7 @@ Read-only post-implementation reviewer. Verify every task's `<done>` and all `<s
   - [✅/❌] Seam: [what the test calls and asserts on]
   - [✅/❌] Behaviour: [quoted assertion vs the plan's behaviour]
   - [✅/❌] Fails without the change: [base code file:line showing the behaviour absent / present]
+  - [✅/❌] Arrange: [repeated statements + methods, or "each test arranges only its case"]
   - [✅/❌] Commit: [hash — files from git show --stat]
 - ...
 
