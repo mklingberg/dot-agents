@@ -91,8 +91,56 @@ npx -y @usebruno/cli run 'PaymentServiceV10/B2C/AddInvoice/AutoActivated/DirectI
 Separate `bru run` processes share no state — hence passing the person forward with `--env-var`.
 Running a folder in one process, or using Bruno Desktop, chains automatically.
 
+## Time travel (`SetDateForTest` / `AddDaysForTest`)
+
+Edge (every env except Prod) lets most incoming requests — SOAP PaymentServiceV10 and Public Web
+API REST — fake "now" per request. Verified in CI.
+
+- `SetDateForTest: <value>` — parsed by `DateTime.TryParse`. Send a full timestamp with offset:
+  `2026-10-05T14:30:00+02:00`. Time of day is kept; the offset is converted to server-local and
+  dropped. A date-only value means local midnight (`22:00Z` the day before in CEST). An
+  unparseable value is **silently ignored** — real time is used, no error.
+- `AddDaysForTest: <int>` — advances the clock by days.
+- The fake clock lasts for that request only; consumers and background work use real time.
+  It keeps ticking from the set value, so events carry fractional seconds.
+- `OrderDate` later than the faked date → `VALIDATION_ERROR` with no detail. Set it to the faked
+  day or earlier.
+- Bruno CLI cannot add a header per run. Use a request that already carries the header
+  (`~SetDateForTest: {{set_date_for_test}}` — the `~` means disabled), or `curl`.
+- **Event ordering trap (ComposR):** events are versioned by their Edge-stamped time, and ComposR
+  merges per field, last-writer-wins. A payment stamped earlier than its notification (same-day
+  date-only, or an earlier time of day) loses on `paymentStatus` and the feed stays `NotPaid`
+  (see MS-6855). When a scenario feeds ComposR, give every step an explicit time and make them
+  ascend: notify at `T`, pay at `T+1h` — or use no header at all.
+
+## ComposR / My Walley list-vs-detail checks
+
+- Notification list (`HomeRoute`, source ComposR when `JIMS6711_Composr_Notifications` is on) vs
+  details (`PaymentPlanSubpage`, Edge) are separate GraphQL calls sharing a normalised Apollo
+  cache by notification id — a stale list field flips when details load. Compare
+  `paymentStatus`, `totalAmountPaid`, `isInactive` between the two.
+- What ComposR received: Azure Table Storage `events` in `stocomposruat` (`stocomposrci` for CI).
+  The table is partitioned by UTC hour (`PartitionKey` = `yyyyMMddHH`), so always bound the
+  partition: `--filter "PartitionKey ge '<yyyyMMddHH>' and EntityId eq '<notificationId>'"`. An
+  `EntityId`-only filter scans the whole history and runs for tens of minutes. Backfill rows can
+  be keyed by an older time, so "not in recent partitions" is inconclusive.
+  Compare `ModifiedAt` (Edge version), `EnqueuedAt`, `PayloadType`, `Source`
+  (`ServiceBus` vs backfill). Full row: `az storage entity show` with `--select Payload`.
+- **CI data older than this Monday is stale.** CI's Edge DB is re-synced from prod weekly (Monday),
+  so anything created before it — notifications, accounts, the events and ComposR documents built
+  from them — can disagree with Edge and ids get reused. In CI, compare only data created this
+  week, ideally created by the test itself via Bruno. Existing data: compare in **UAT**.
+
 ## Gotchas
 
+- `kv-walley-bruno-core` is firewalled: off VPN, `az keyvault secret show` fails with
+  `Client address is not authorized`. Connect the VPN first.
+- Direct `curl` for Edge Public Web API tokens: `_Teamy Labs/Generate Tokens/` has ready token requests
+  (`payments-manual-test-client` — most permissions on Edge Public Web API; `teamy-admin`; `mywalley`).
+  The `Edge` collection uses `https://internal-sts-preprod.norionbank.se/token` with an `audience`
+  field; `_Teamy Labs` uses `login-preprod.collector.se` with `audiences`. Always send
+  `Accept: application/jwt, application/json` — with plain `application/json` you get an opaque
+  token and a 401. Only `internal-sts-preprod` + `audience` was verified with curl.
 - Run from the collection root, not the repo root, or unrelated `.bru` files pollute the parse.
 - Scripts run collection → folder → request. Out of folder context, `invoice_type`,
   `activation_option`, `invoice_rows` and `order_number` are never set.
