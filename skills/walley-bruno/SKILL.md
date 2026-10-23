@@ -144,6 +144,11 @@ API REST — fake "now" per request. Verified in CI.
 - Run from the collection root, not the repo root, or unrelated `.bru` files pollute the parse.
 - Scripts run collection → folder → request. Out of folder context, `invoice_type`,
   `activation_option`, `invoice_rows` and `order_number` are never set.
+- The CI-B2C-Sweden env file sets `invoice_type: 3`, which overrides the per-request value:
+  DirectInvoice and PartPayment requests silently create a CreditAccount. Pass
+  `--env-var invoice_type=<n>` and check the account type Edge returns.
+- SE annuities all run the new invoice process (`useNewInvoiceProcess=true`); NotifyAccounts
+  notifies 0 of them. Use the Installments notify flow.
 - `--sandbox=developer` is required wherever scripts `require()` (Edge helpers, `xml2js`).
 - `DENIED_TO_PURCHASE` on credit accounts is a business denial — retry with a fresh person.
 - IDs committed in env files are stale leftovers. Never assume they resolve.
