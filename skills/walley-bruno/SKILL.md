@@ -25,11 +25,13 @@ cd $DEV_ROOT/walley-bruno && npm install
 az login && az account set --subscription "Walley - CORE"   # VPN required
 ```
 
-Run from the collection root, always with `--sandbox=developer`:
+Run from the collection root, always with `--sandbox=developer`. `npx --no bru` runs the repo's
+pinned CLI (4.0.0); `npx @usebruno/cli` pulls the latest (4.3.0+), which writes generated
+variables back into the tracked `collection.bru` and environment files.
 
 ```bash
 cd $DEV_ROOT/walley-bruno/Walley/collections/Edge
-npx -y @usebruno/cli run '<request>.bru' --env 'CI - B2C - Sweden' --sandbox=developer
+npx --no bru run '<request>.bru' --env 'CI - B2C - Sweden' --sandbox=developer
 ```
 
 The CLI cannot resolve `{{$secrets...}}`. Fetch from `kv-walley-bruno-core` and inject:
@@ -78,10 +80,10 @@ Worked example, NO customer + DirectInvoice:
 cd $DEV_ROOT/walley-bruno/Walley/collections/Edge
 PW=$(az keyvault secret show --vault-name kv-walley-bruno-core \
   --name EDGE--ci-payment-service-password --query value -o tsv)
-npx -y @usebruno/cli run 'Test data/Generate new NO person using local algorithm.bru' \
+npx --no bru run 'Test data/Generate new NO person using local algorithm.bru' \
   --env 'CI - B2C - Norway' --sandbox=developer --output /tmp/person.json
 # read regno/name/address from /tmp/person.json, then:
-npx -y @usebruno/cli run 'PaymentServiceV10/B2C/AddInvoice/AutoActivated/DirectInvoice.bru' \
+npx --no bru run 'PaymentServiceV10/B2C/AddInvoice/AutoActivated/DirectInvoice.bru' \
   --env 'CI - B2C - Norway' --sandbox=developer \
   --env-var payment_service_password="$PW" \
   --env-var registration_number=<regno> --env-var first_name=<..> --env-var last_name=<..> \
