@@ -107,11 +107,20 @@ API REST — fake "now" per request. Verified in CI.
   day or earlier.
 - Bruno CLI cannot add a header per run. Use a request that already carries the header
   (`~SetDateForTest: {{set_date_for_test}}` — the `~` means disabled), or `curl`.
-- **Event ordering trap (ComposR):** events are versioned by their Edge-stamped time, and ComposR
-  merges per field, last-writer-wins. A payment stamped earlier than its notification (same-day
-  date-only, or an earlier time of day) loses on `paymentStatus` and the feed stays `NotPaid`
-  (see MS-6855). When a scenario feeds ComposR, give every step an explicit time and make them
-  ascend: notify at `T`, pay at `T+1h` — or use no header at all.
+- **The clock only moves forward (ComposR).** ComposR versions each event by its Edge-stamped time
+  and merges per field, last-writer-wins: account amounts, `paymentStatus`, every field. Once a
+  scenario sends a date, every later Edge call for that customer carries `SetDateForTest` at or
+  after it. A call without the header is stamped real now, earlier than any future fake date, so
+  its fields lose silently:
+  - real-time payment after `Notify Installment` (`SetDateForTest: {{next_installment_date}}`) →
+    Edge shows the payment, ComposR keeps paid 0 (MS-6870);
+  - payment stamped earlier than its notification (date-only, earlier time of day) →
+    `paymentStatus` stays `NotPaid` (MS-6855).
+
+  New transactions still index; only fields of already-written documents lose. Give every step an
+  explicit, ascending time (notify `T`, pay `T+1h`, next notify `≥ T+1h`), or send no header at
+  all. A customer hit by this stays wrong until real time passes the faked date: start over with
+  a fresh person.
 
 ## ComposR / My Walley list-vs-detail checks
 
