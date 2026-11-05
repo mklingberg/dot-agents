@@ -2,7 +2,7 @@
 description: "Research agent for external and internal sources: web search, online docs, and the company's own knowledge in Confluence and Jira. Returns structured, source-cited findings."
 display_name: Research
 tools: all
-model: github-copilot/claude-haiku-4.5
+model: github-copilot/claude-haiku-5.5
 prompt_mode: replace
 ---
 
