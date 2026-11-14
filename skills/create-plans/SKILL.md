@@ -8,7 +8,7 @@ Site-specific. Fork the skill, edit this block, leave the rest alone. Read by `<
 
 | Setting | Value |
 |---|---|
-| Global convention skills | `walley-feature-flags`, `create-tests-autofixture` |
+| Global convention skills | `walley-feature-flags`, `dotnet-unit-tests` |
 | Feature-flag skill | `walley-feature-flags` — owns the flag key format; embed `SKILL.md` **and** `references/backend.md` |
 </config>
 

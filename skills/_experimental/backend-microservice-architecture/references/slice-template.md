@@ -121,4 +121,4 @@ Splitting is a refactor, not a starting point.
 
 ## Tests
 
-Mirror the source path under `test/MyService.Tests/Features/Orders/CreateOrder/CreateOrderTests.cs`. Follow `create-tests-autofixture` skill for unit tests on the handler and validator. Integration tests use `WebApplicationFactory<Program>` and live under `test/MyService.IntegrationTests/`.
+Mirror the source path under `test/MyService.Tests/Features/Orders/CreateOrder/CreateOrderTests.cs`. Follow `dotnet-unit-tests` skill for unit tests on the handler and validator. Integration tests use `WebApplicationFactory<Program>` and live under `test/MyService.IntegrationTests/`.

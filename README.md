@@ -51,11 +51,12 @@ Flat root by design: folders for taxonomy add nothing the agent uses. Grouping h
 
 | Prefix | Meaning | Examples |
 |---|---|---|
-| `create-` | Produce a new artifact, workflow, or thing | `create-plans`, `create-tests-autofixture` |
+| `create-` | Produce a new artifact, workflow, or thing | `create-plans` |
 | `to-` | Convert current conversation → artifact | `to-plan` |
 | `grill-` | Interactive pressure-test | `grill-me`, `grill-with-docs` |
 | `review-` | Analyze without side effects | `code-review` |
 | `walley-` | Walley-specific conventions (system-agnostic guidelines) | `walley-tickets`, `walley-feature-flags` |
+| `dotnet-` | .NET/C# coding conventions | `dotnet-unit-tests` |
 | tool/workflow noun | A tool or workflow, not an external system's API | `orca`, `git-workflow` |
 | bare verb | Single distinct action | `handoff`, `pros-cons`, `prototype` |
 
@@ -143,7 +144,7 @@ Once direction is clear, this turns it into project-management artifacts.
 
 A few skills encode concrete patterns so the agent does not reinvent them badly.
 
-- **`create-tests-autofixture`** — opinionated xUnit + AutoFixture + FakeItEasy test conventions
+- **`dotnet-unit-tests`** — opinionated xUnit + AutoFixture + FakeItEasy test conventions
 - **`walley-feature-flags`** — Walley feature-flag conventions (add, use, test, remove); LaunchDarkly REST details live in `agents/_systems/launchdarkly/`
 - **`git-workflow`** — branch, open-PR and review-reply workflows on top of `pr`; platform rendering table (Azure DevOps, GitHub); posting goes through Delivery
 - **`create-agent-skills`** *(command)* — how to write better skills instead of cargo-culting prompt files

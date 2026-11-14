@@ -91,7 +91,7 @@ The defaults the skill recommends, current as of 2026. Override per-brief when j
 
 <see_also>
 - `git-workflow` — start the work on a properly-named branch, and open the PR.
-- `create-tests-autofixture` — slice tests using xUnit + AutoFixture + FakeItEasy.
+- `dotnet-unit-tests` — slice tests using xUnit + AutoFixture + FakeItEasy.
 - `code-review` — pre-PR review against C#/.NET conventions.
 - `walley-feature-flags` — gate rollout behind a flag when shipping behind a flag.
 </see_also>
