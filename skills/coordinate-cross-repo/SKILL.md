@@ -1,6 +1,6 @@
 ---
 name: coordinate-cross-repo
-description: "Coordinate one feature across several repos: set, order, plans, PRs. Triggers: 'cross-repo feature'. One repo: create-plans."
+description: "Coordinate one feature across several repos: set, order, plans, PRs. Triggers: 'cross-repo feature'. One repo: the planning skill."
 ---
 
 <objective>
@@ -21,7 +21,7 @@ skill: those skills classify mentions of "another worktree" as ownership handoff
 and will decline to create the task and dispatch state the DAG needs.
 
 ### Planning per repo is delegated
-`create-plans` writes `PLAN.md` inside each repo, exactly as it does for single-repo work.
+`planning` writes `PLAN.md` inside each repo, exactly as it does for single-repo work.
 This skill supplies the repo set and the order; it stays out of plan authoring.
 
 ### The orchestrator is whatever is available
@@ -76,7 +76,7 @@ every repo in the feature carries the same ticket and the set is recognisable in
 listing.
 
 ### 4. Plan per repo
-**spawn** a worker per repo whose job is `create-plans` in that checkout. Hand it: the
+**spawn** a worker per repo whose job is the `planning` skill in that checkout. Hand it: the
 feature brief, its own slice, and the contract it must produce or consume. Withhold the
 other repos' internals — a worker that plans against another repo's private detail couples
 them.
@@ -121,7 +121,7 @@ merged, or precisely what remains and who owns it.
   any repo. Neither is committed by this skill.
 - **Worktree and workspace IDs go stale.** Resolve them from the tool at dispatch time and
   keep paths in the files.
-- **A single-repo feature belongs to `create-plans`.** When step 1 resolves to one repo, hand
+- **A single-repo feature belongs to `planning`.** When step 1 resolves to one repo, hand
   over and stop — the DAG, feature folder, and orchestration are pure overhead.
 - **An external node can't be dispatched.** A DAG node waiting on a system with no checkout
   never completes; it belongs in the brief as a stated assumption or in the report as

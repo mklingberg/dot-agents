@@ -40,7 +40,7 @@ The center of gravity is not “more skills.” It is **better agent behavior**:
     ├── _commands/                Manual-trigger skills (hidden from auto-detection)
     ├── _experimental/            Auto-detected but not yet promoted as core
     ├── git-workflow/            Promoted skills live flat at the root
-    ├── create-plans/
+    ├── planning/
     ├── grilling/
     └── …
 ```
@@ -51,13 +51,13 @@ Flat root by design: folders for taxonomy add nothing the agent uses. Grouping h
 
 | Prefix | Meaning | Examples |
 |---|---|---|
-| `create-` | Produce a new artifact, workflow, or thing | `create-plans` |
+| `create-` | Produce a new artifact, workflow, or thing | `create-agent-skills`, `create-frontend-slides` |
 | `to-` | Convert current conversation → artifact | `to-plan` |
 | `grill-` | Interactive pressure-test | `grill-me`, `grill-with-docs` |
 | `review-` | Analyze without side effects | `code-review` |
 | `walley-` | Walley-specific conventions (system-agnostic guidelines) | `walley-tickets`, `walley-feature-flags` |
 | `dotnet-` | .NET/C# coding conventions | `dotnet-unit-tests` |
-| tool/workflow noun | A tool or workflow, not an external system's API | `orca`, `git-workflow` |
+| tool/workflow noun | A tool or workflow, not an external system's API | `orca`, `git-workflow`, `planning` |
 | bare verb | Single distinct action | `handoff`, `pros-cons`, `prototype` |
 
 Use the same prefixes when adding new skills so they cluster predictably in alphabetical listings and `/skill:` completion.
@@ -126,11 +126,11 @@ This layer exists for one reason: most bad implementation work starts as bad fra
 
 This is the strongest part of the library.
 
-- **`create-plans`** — builds a durable planning system with `BRIEF.md`, `ROADMAP.md`, phase plans, summaries, and handoffs
+- **`planning`** — builds a durable planning system with `BRIEF.md`, `ROADMAP.md`, phase plans, summaries, and handoffs
 - **`to-plan`** *(command)* — fast path when the conversation is already clear and just needs to become an executable `PLAN.md`
 - **`handoff`** *(command)* — compresses working state so another agent/session can resume without guessing
 - **`retro`** *(command)* — retrospective on a session: suggests environment fixes (checks, pointers, tooling) so the next run goes better
-- **`coordinate-cross-repo`** — extends the same model across repos: works out the repo set, orders them by real dependency, delegates a plan per repo, and lands the PRs in that order. Reads the `INDEX.md` served by `repo-index`. Single repo → use `create-plans`
+- **`coordinate-cross-repo`** — extends the same model across repos: works out the repo set, orders them by real dependency, delegates a plan per repo, and lands the PRs in that order. Reads the `INDEX.md` served by `repo-index`. Single repo → use `planning`
 
 The goal is not documentation theater. The goal is executable planning and continuity.
 
@@ -194,7 +194,7 @@ grill-with-docs
   ↓
 to-plan           (small/clear work)
 or
-create-plans      (larger/multi-phase work)
+planning          (larger/multi-phase work)
 ```
 
 ### Greenfield / early exploration
@@ -204,13 +204,13 @@ grill-me
   ↓
 pros-cons         (if decision is fuzzy)
   ↓
-to-plan or create-plans
+to-plan or planning
 ```
 
 ### Long-running work
 
 ```text
-create-plans
+planning
   ↓
 handoff           (when pausing)
   ↓
@@ -223,9 +223,9 @@ resume later with less context loss
 - **`grill-me`** = idea pressure test, no project grounding required
 - **`grill-with-docs`** = design pressure test against actual docs, terminology, and code reality
 
-### `to-plan` vs `create-plans`
+### `to-plan` vs `planning`
 - **`to-plan`** = one-shot capture of a clear conversation into a `PLAN.md`
-- **`create-plans`** = durable planning system for larger or staged work
+- **`planning`** = durable planning system for larger or staged work
 
 ## Experimental skills
 
@@ -299,7 +299,7 @@ This library exists to fix that.
 
 Some skills here are adapted from strong existing work:
 
-- **[the-maniac](https://github.com/the-maniac/claude-code-resources)** — source of `create-plans` and `create-agent-skills`
+- **[the-maniac](https://github.com/the-maniac/claude-code-resources)** — source of `planning` (originally `create-plans`) and `create-agent-skills`
 - **[Matt Pocock](https://github.com/mattpocock/skills)** — source of `grilling`, `grill-me`, `grill-with-docs`, `tdd`, `code-review`, `diagnosing-bugs`, `prototype`, `handoff`, `teach`, `writing-for-agents`, `retro`, and `pr`
 - **[Dex Horthy](https://github.com/humanlayer/humanlayer)** — the visuals menu in `pr`, via his `show-me` skill
 - **[vercel-labs](https://github.com/vercel-labs/skills)** — source of `find-skills`

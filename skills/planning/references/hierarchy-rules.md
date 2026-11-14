@@ -77,7 +77,7 @@ This ensures alignment with overall vision.
 <looking_down>
 When updating a higher-level artifact, check lower levels for status:
 
-- Where are we → which PLANs have a SUMMARY (see create-plans SKILL.md `<hierarchy>`)
+- Where are we → which PLANs have a SUMMARY (see planning SKILL.md `<hierarchy>`)
 - Reviewing Brief → see how far we've come via those SUMMARYs
 </looking_down>
 

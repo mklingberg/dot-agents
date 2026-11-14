@@ -26,7 +26,7 @@ Do NOT interview the user — context is already established.
 <process>
 
 1. **Read slicing reference:**
-   Read `~/.agents/skills/create-plans/references/scope-estimation.md` before deciding how to split tasks.
+   Read `~/.agents/skills/planning/references/scope-estimation.md` before deciding how to split tasks.
 
 2. **Determine output path:**
    ```bash
@@ -58,7 +58,7 @@ Do NOT interview the user — context is already established.
    Does this look right?
    ```
 
-5. **Bind conventions.** Implement can't see `AGENTS.md`/`CLAUDE.md`; the plan's `<context>` is its only channel. Follow `<project_conventions>` in `~/.agents/skills/create-plans/SKILL.md`: embed the project and global skills each plan touches, and inline the `AGENTS.md` rules that govern its tasks — project rules only; instructions addressed to you as planner (e.g. "don't commit") don't belong in the plan.
+5. **Bind conventions.** Implement can't see `AGENTS.md`/`CLAUDE.md`; the plan's `<context>` is its only channel. Follow `<project_conventions>` in `~/.agents/skills/planning/SKILL.md`: embed the project and global skills each plan touches, and inline the `AGENTS.md` rules that govern its tasks — project rules only; instructions addressed to you as planner (e.g. "don't commit") don't belong in the plan.
 
 6. **Write PLAN.md file(s)** using the template below.
 
@@ -85,9 +85,9 @@ Output: [Artifacts created]
 </decisions>
 
 <execution_context>
-@~/.agents/skills/create-plans/templates/summary.md
+@~/.agents/skills/planning/templates/summary.md
 [If any checkpoint tasks:]
-@~/.agents/skills/create-plans/references/checkpoints.md
+@~/.agents/skills/planning/references/checkpoints.md
 </execution_context>
 
 <context>
@@ -158,7 +158,7 @@ Relevant files:
 
 <output>
 Create `.planning/phases/XX-name/{phase}-{plan}-SUMMARY.md` using:
-@~/.agents/skills/create-plans/templates/summary.md
+@~/.agents/skills/planning/templates/summary.md
 </output>
 ```
 </template>

@@ -1,4 +1,4 @@
-# create-plans
+# planning
 
 **Hierarchical project planning optimized for solo developer + Claude**
 
@@ -15,7 +15,7 @@ Plans are written AS prompts (PLAN.md IS the execution prompt), not documentatio
 ## Quick Start
 
 ```
-Skill("create-plans")
+Skill("planning")
 ```
 
 The skill will:

@@ -103,7 +103,7 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
 - **Explore** — any codebase search with 2+ steps or unknown location. A single
   targeted lookup in a known file stays inline.
 - **Implement** — well-specified mechanical work, in two modes:
-  - **Plan Mode** — a `.planning/` PLAN.md (create-plans skill). One Implement
+  - **Plan Mode** — a `.planning/` PLAN.md (planning skill). One Implement
     per PLAN.md.
   - **Spec Mode** — ad-hoc work with no PLAN.md ceremony. Pass an inline task
     spec in the invocation: objective, the exact files/area, acceptance/verify

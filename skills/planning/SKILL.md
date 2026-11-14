@@ -1,5 +1,5 @@
 ---
-name: create-plans
+name: planning
 description: "Create hierarchical Claude-executable PLAN.md / ROADMAP.md with verification criteria. Triggers: 'plan this project', 'break into phases', 'write a roadmap', briefs, phase plans."
 ---
 

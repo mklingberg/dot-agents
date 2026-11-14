@@ -26,5 +26,5 @@ __pycache__/
 tmp/
 .tmp/
 
-# Planning scratch (create-plans)
+# Planning scratch (planning skill)
 .planning/
