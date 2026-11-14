@@ -21,7 +21,7 @@ fine, the default covers it.
 | Domain cache | `$DEV_ROOT/DOMAIN.md` — untracked; the root is not a git repo |
 | Repo index | `$DEV_ROOT/INDEX.md` — read via `repo-index`; reconciled against, never written |
 | Root instruction file | `$DEV_ROOT/AGENTS.md` — points at both, via `@` includes |
-| Wiki | Confluence, reached through the `confluence` skill; space keys and the collision table live in that skill's `<config>` |
+| Wiki | Confluence, read by the Research role; space keys and the collision table live in `~/.agents/agents/_systems/confluence/config.md` |
 | Cache template | `templates/DOMAIN.template.md` in this skill |
 
 **This skill holds no domain content.** It is committed to a public remote, so the products,
@@ -65,8 +65,8 @@ that a page describes a predecessor when it does; nothing in the page metadata w
 Several Confluence spaces carry parts of this domain, and their keys collide with product
 words — the space whose key reads like a product is usually not the one holding that
 product's docs. A page id without its space key is a citation nobody can check. The
-`confluence` skill's `<config>` holds the key map and the collision table; read it there and
-don't restate it here.
+key map and collision table are in `~/.agents/agents/_systems/confluence/config.md`; read them there and
+don't restate them here.
 
 ### Curated prose is never silently rewritten
 A refresh rebuilds the derived tables and leaves every curated word byte-identical. When
@@ -95,19 +95,19 @@ than quietly picking.
 </orientation>
 
 <system_map>
-Systems in this domain have their own skills. Route to them rather than re-deriving access:
+Systems in this domain are reached through roles, not skills. Delegate rather than re-deriving access:
 
-| Need | Skill |
+| Need | Role |
 |---|---|
-| wiki search, reading a cited page in full | `confluence` |
-| tickets, stories, JQL | `jira` |
-| PRs, builds, pipelines | `azure-devops` |
-| feature flag state per environment | `launchdarkly` |
-| exercising flows locally against test data | `walley-bruno` |
-| which repos or components exist, who owns them, what depends on what | `repo-index` |
-| executing a change across several repos | `coordinate-cross-repo` |
+| wiki search, reading a cited page in full | Research |
+| tickets, stories, JQL | Research |
+| PRs, builds, pipelines | Research |
+| feature flag state per environment | Research |
+| exercising flows locally against test data | QA |
 
-Credentials for those live in each skill's `<config>`, sourced from the login keychain.
+Other routing: `repo-index` for which repos or components exist, who owns them, what depends on what; `coordinate-cross-repo` for executing a change across several repos.
+
+Credentials for those live in each system's `config.md` under `~/.agents/agents/_systems/`, sourced from the login keychain.
 Never copy a credential, endpoint, or account identifier into `DOMAIN.md` — it is a domain
 cache, not a runbook.
 </system_map>
@@ -133,7 +133,7 @@ Any orientation, lookup or design question → `<orientation>` above. No menu.
 "Refresh the domain cache", "sync DOMAIN.md", "the wiki changed", or `DOMAIN.md` missing
 → read `workflows/sync-domain.md` and follow it.
 
-Asked to write to Confluence → the `confluence` skill is read-only; say so, don't improvise
+Asked to write to Confluence → Confluence is read-only (see `~/.agents/agents/_systems/confluence/config.md`); say so, don't improvise
 a POST.
 </routing>
 
@@ -141,7 +141,7 @@ a POST.
 - **The cache's folder is not a git repo.** The file has no history and no backup, which is
   why the sync workflow writes a `.bak` beside it — that is the only way back.
 - **Space keys collide with product words, and one key means different things in Confluence
-  and Jira.** Resolve by key against the `confluence` skill's collision table, and state the
+  and Jira.** Resolve by key against the collision table in `~/.agents/agents/_systems/confluence/config.md`, and state the
   key you used.
 - **The nominated starting point is not the freshest source.** Parts of this domain are
   documented better in a team space than in the shared one; seeds are page ids across

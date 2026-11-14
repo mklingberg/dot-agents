@@ -1,7 +1,9 @@
 <required_reading>
 1. `templates/DOMAIN.template.md` — the current schema, every run
-2. `~/.agents/skills/confluence/references/rest-api.md` — auth, the v1/v2 split, endpoints
-3. `~/.agents/skills/confluence/SKILL.md` `<config>` — the space key map
+2. `~/.agents/agents/_systems/confluence/read.md` — auth, the v1/v2 split, endpoints
+3. `~/.agents/agents/_systems/confluence/config.md` — setup block and the space key map
+
+This is a main-run maintenance workflow and the one documented exception to "main never reads `_systems`": it reads `_systems/confluence` directly.
 4. the **repo index** named in `SKILL.md` `<config>`, section `## Domain Notes` — for the contradictions pass in step 6
 </required_reading>
 
@@ -18,7 +20,7 @@ Target is the **domain cache** named in `SKILL.md` `<config>`, beside the repo i
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' "${AUTH[@]}" "$W/api/v2/spaces?limit=1"   # expect 200
 ```
-`AUTH` must be an array and `$ATLASSIAN_USER` must be set — see the `confluence` skill. A
+`AUTH` must be an array and `$ATLASSIAN_USER` must be set — see `~/.agents/agents/_systems/confluence/config.md`. A
 401/403 here is a malformed request, not missing access; fix the quoting. Do not proceed on a
 non-200 and do not report a permissions problem without a corrected retry.
 

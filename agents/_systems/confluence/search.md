@@ -1,3 +1,7 @@
+# Confluence — search
+
+Setup and space keys: `config.md`. Read-only.
+
 <overview>
 How to find the right page in a 48-space wiki with a decade of history.
 
@@ -56,7 +60,7 @@ Pick spaces from the question, don't spray:
 
 Start at `TM` for anything about how *we* work, and `Payments` (Walley Wiki) for
 anything that sounds like a company-wide convention. Neither `MS` nor `PAY` is
-the general payments space — see the collision table in SKILL.md.
+the general payments space — see the collision table in `config.md`.
 </where_to_look>
 
 <cql>
@@ -82,7 +86,7 @@ The v1 search result gives you, per hit: `title`, `lastModified`,
 and `excerpt`.
 
 **Triage on the excerpt before fetching bodies.** Fetching 10 full pages to
-answer one question is the main way this skill wastes a context window. Pick the
+answer one question is the main way this skill wastes context. Pick the
 2–3 that look right, then `GET /api/v2/pages/{id}?body-format=storage`.
 
 Judge each candidate on:
@@ -129,3 +133,20 @@ Consequences:
 - **Search misses readable pages** — see above. Prefer a linked id over a query.
 - **Cite the space key, not the display name** — "Payments" is ambiguous between two spaces; `MS` and `Payments` are not.
 </gotchas>
+
+<find_docs_process>
+Find-and-read procedure (read-only; answer with sources):
+
+1. **Terms and spaces.** Restate the question, pick spaces from `<where_to_look>`. Can't map a system to a space → list spaces first (`$W/api/v2/spaces?limit=100`).
+2. **Climb the ladder** — title-in-space → label → text-in-space → text-in-several-spaces → tree walk; stop at the first rung with good hits. Widen terms before scope: `~` does not stem, so use the noun the page would use (`reservation`, not `reserving`), and try Swedish (`Så fungerar…`) — the wiki is bilingual.
+3. **Triage on excerpts, not bodies.** Pick 2–3 on recency, space, title specificity.
+4. **Read the chosen pages** with `GET $W/api/v2/pages/<id>?body-format=storage`. Use the `content.id` from the hit — never construct or recall an id; a wrong id returns a body-less JSON object rather than a 404 (shows up later as `KeyError: 'body'`). Strip tags before reasoning, but keep `<ac:structured-macro>` contents (info panels, code, tables). An index page of children → walk `/children?limit=25` rather than reporting the index.
+5. **Follow links in the body.** A `/wiki/spaces/<KEY>/pages/<ID>/…` URL is a direct answer and outranks search:
+   ```bash
+   grep -oE '/pages/[0-9]+' /tmp/body.html | sort -u
+   ```
+   Follow "see the Y page" links; don't re-search the target by title (the DoD links the risk-acceptance page by id, which CQL cannot find by title).
+6. **Answer with sources** per `<citing>`. Stale or conflicting sources flagged; "not found" only after a direct id fetch was tried, not just search.
+
+Done when: right spaces searched (not all 48), title/label before full text, a handful of pages read deliberately, every claim cited with title, space, date, URL, nothing written to Confluence.
+</find_docs_process>
