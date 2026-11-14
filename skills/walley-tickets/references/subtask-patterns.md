@@ -29,7 +29,7 @@ Prefix subtasks to indicate their domain:
 | `[INFRA]` | Infrastructure / config / deployment |
 | `[DATA]` | Database migration / data changes |
 
-**Labels:** Use existing Jira labels (e.g., Backend, Frontend) to tag subtasks by type. Do **not** create new labels without user confirmation.
+**Labels:** Use only labels from the whitelist in `SKILL.md` (`Frontend` exists; **`Backend` does not** — never apply it). Never create new labels without user confirmation.
 </prefix_convention>
 
 <breakdown_pattern>

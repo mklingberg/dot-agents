@@ -1,5 +1,5 @@
 <overview>
-How to pull Figma design context into Jira stories.
+How to pull Figma design context into ticket drafts.
 
 The Figma tooling differs per harness — **list the available Figma tools before
 assuming a name.** Two servers are common:
@@ -39,9 +39,9 @@ Extract fileKey and nodeId from Figma URLs:
    - Layout and interactions → inform acceptance criteria
    - Annotations from designers → capture as notes or constraints
 
-3. **Include in story description** — as ADF, not markdown (see `adf.md`):
-   a `heading` "Design" with a short prose description, then a `heading` "Links"
-   with the Figma URL as a `link` mark.
+3. **Include in story description** — as Markdown (Delivery converts it to ADF on publish):
+   a `## Design` heading with a short prose description, then a `## Links`
+   heading with the Figma URL as a Markdown link.
 
 4. **Inform subtask breakdown:**
    - Each distinct UI component or section can become a frontend subtask
