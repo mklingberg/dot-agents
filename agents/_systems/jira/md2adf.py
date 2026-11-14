@@ -25,7 +25,7 @@ BULLET = re.compile(r"^([-*])\s+(.*)$")
 ORDERED = re.compile(r"^\d+[.)]\s+(.*)$")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 FENCE = re.compile(r"^```\s*([\w+#.-]*)\s*$")
-RULE = re.compile(r"^(-{3,}|\*{3,}|_{3,})\s*$")
+RULE = re.compile(r"^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$")
 
 
 def text(s, marks):
@@ -82,12 +82,25 @@ def inline(s, marks=()):
         if c == "!" and s.startswith("![", i):
             raise Unsupported("images are not supported")
         if c == "[":
-            m = re.match(r"\[([^\]]+)\]\(([^)\s]+)\)", s[i:])
+            m = re.match(r"\[([^\]]+)\]\(", s[i:])
             if m:
+                start = i + m.end()
+                depth, j = 1, start
+                while j < n and depth:
+                    if s[j] == "(":
+                        depth += 1
+                    elif s[j] == ")":
+                        depth -= 1
+                    j += 1
+                if depth:
+                    raise Unsupported(f"unclosed link URL in: {s[i:]!r}")
+                url = s[start:j - 1]
+                if not url or re.search(r"\s", url):
+                    raise Unsupported(f"link URL empty or contains whitespace: {s[i:j]!r}")
                 flush()
-                link = {"type": "link", "attrs": {"href": m.group(2)}}
+                link = {"type": "link", "attrs": {"href": url}}
                 out.extend(inline(m.group(1), list(marks) + [link]))
-                i += m.end()
+                i = j
                 continue
         buf.append(c)
         i += 1

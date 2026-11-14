@@ -10,9 +10,13 @@ Envelope: `{"type":"doc","version":1,"content":[…blocks]}` — `version` is al
 | `# … ######` | `heading` + `attrs.level` |
 | paragraph; line break inside it | `paragraph`; `hardBreak` |
 | `- ` / `* ` list; `1. ` list (flat) | `bulletList` / `orderedList`, each item `listItem` → `paragraph` |
-| `---` | `rule` |
+| `---` `***` `___` (spaces between allowed: `* * *`) | `rule` |
 | fenced block | `codeBlock` (+ `attrs.language`) |
 | `**b**` `*i*` `_i_` `` `c` `` `[t](url)` | text marks `strong` `em` `code` `link` |
+
+Link URLs may contain balanced parentheses (`[a](https://x/a_(b))`); an unclosed, empty or whitespace-containing URL (`[x](a b)`) is rejected like unsupported syntax.
+
+Passed through literally (no conversion, no error): `~~strike~~`, `<br>` and inline HTML, `[ ]`/`[x]` task markers. A backslash before one of `` \ ` * _ [ ] ( ) # `` is removed and the character kept (`\*` → `*`); any other backslash stays. Regression checks: `bash agents/_systems/jira/fixtures/check.sh`.
 
 Unsupported (tables, blockquotes, images, nested lists, raw HTML) → exit 1, stderr message, no stdout. Report that to the parent; do not strip or rewrite the text to make it pass.
 
