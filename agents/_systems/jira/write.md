@@ -2,7 +2,7 @@
 
 Delivery only. Setup (`$B`, `$AUTH`, ids, reporter accountId) is in `config.md`; verify auth first. Policy text: skill `walley-tickets` `<policy>`.
 
-**Gate: every write here publishes in the user's name and needs the exact approved text in the spawn prompt (`user approved: …` + the text).** No approved text, or the request differs from it → exit and report; never draft, rephrase or "improve" it. Comments post under the token's account, not as an AI.
+**Gate: every write here publishes in the user's name and needs the exact approved text in the spawn prompt (`user approved: …` + the text).** No approved text, or the request differs from it → exit and report; never draft, rephrase or "improve" it. Comments post under the token's account, not as an AI. Every transition is gated too: approval names the issue and target status.
 
 ## Pre-write check (before every create / edit / transition)
 1. **Team** — `customfield_12035` is `Magica` or `Merlin` on the issue (create: in the payload; edit/transition: read it first). Missing → stop, report.

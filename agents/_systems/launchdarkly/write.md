@@ -4,8 +4,8 @@ Delivery and QA only. Setup, policy and environment rules are in `config.md`; ve
 
 | Action | Gate |
 |---|---|
-| Create flag (starts off everywhere) | **ungated** — no approval needed |
-| Toggle/target in `$LD_DEV_ENV` (QA) | **ungated**, record the prior state first and restore it afterwards |
+| Create flag (starts off everywhere) | **ungated** — no approval needed, only when the spawn prompt explicitly asks |
+| Toggle/target in `$LD_DEV_ENV` | **ungated for QA only** (Delivery refuses: out of scope); record the prior state first and restore it afterwards |
 | Toggle/target in `ci`, `uat` | **gated** — approval with flag key + name, environment list, instruction |
 | Rollout / any targeting change in `production` | **gated** — same approval; production last, after `ci` and `uat` verified |
 | Rename / retag | **gated** |
