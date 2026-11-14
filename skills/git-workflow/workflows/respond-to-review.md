@@ -42,7 +42,7 @@ Turn open reviewer comments on a PR into drafted replies, posted only after the 
    ```
 
    Ask: post all / edit one / skip one.
-5. **Delivery posts** the approved replies verbatim (`user approved: post replies` + thread id, parentCommentId, exact text each). `parentCommentId` is the comment being answered — normally the thread's opening comment. No status changes.
+5. **Publish posts** the approved replies verbatim (`user approved: post replies` + thread id, parentCommentId, exact text each). `parentCommentId` is the comment being answered — normally the thread's opening comment. No status changes.
 6. **Report** each thread, the reply posted and its comment id; skipped threads and why. If a reply promised a code change, state plainly that it has not been made yet.
 
 <success_criteria>

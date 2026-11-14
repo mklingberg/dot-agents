@@ -13,7 +13,7 @@ Site-specific. Fork the skill, edit this block, leave the rest alone. Workflows 
 | Issue type → branch prefix | Story → `feature`, Task → `task`, Bug → `bug` |
 | Base branch | `main` |
 | Hosting platform | `azdo` (row in `workflows/open-pr.md` § Platform rendering) |
-| Platform limits | Reviewers can't be added (the PAT lacks Identity scope) — Delivery reports it; the user adds them in the web UI |
+| Platform limits | Reviewers can't be added (the PAT lacks Identity scope) — Publish reports it; the user adds them in the web UI |
 | Feature-flag service | LaunchDarkly |
 </config>
 
@@ -28,7 +28,7 @@ Route on what the user asked for — do not ask a menu question.
 </routing>
 
 <principles>
-- System-agnostic: this skill drafts text and runs local git. Talking to the hosting platform (create PR, fetch threads, post replies) is Delivery's job (`_systems/<platform>`); Research fetches review threads.
-- The user approves the exact text before anything is published. Main pushes the branch as part of that approval; Delivery never pushes.
+- System-agnostic: this skill drafts text and runs local git. Talking to the hosting platform (create PR, fetch threads, post replies) is Publish's job (`_systems/<platform>`); Research fetches review threads.
+- The user approves the exact text before anything is published. Main pushes the branch as part of that approval; Publish never pushes.
 - PRs and replies are published as the user: no filler, no apology unless something broke.
 </principles>

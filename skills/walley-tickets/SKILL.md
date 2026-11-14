@@ -9,7 +9,7 @@ System-agnostic ticket-writing guidelines. Main drafts with this skill; it never
 1. **Read first (Research).** Existing issues, a parent story, sprint contents → spawn Research with `agents/_systems/jira/read.md`; it returns key, summary, status and verbatim description.
 2. **Draft** the full text (story + subtasks) in Markdown per `<story>` and `<subtasks>`. Ask only for what's missing: team (Magica or Merlin), Figma link, role, business value.
 3. **Present** the exact text to the user. Wait for explicit approval of that text.
-4. **Publish (Delivery).** Spawn Delivery with `user approved: …` plus the **exact approved text**. Delivery publishes it verbatim (Markdown → ADF via `agents/_systems/jira/md2adf.py`), never rewrites, and reports every key as a browse URL. Edits after approval → back to step 3.
+4. **Publish.** Spawn Publish with `user approved: …` plus the **exact approved text**. Publish posts it verbatim (Markdown → ADF via `agents/_systems/jira/md2adf.py`), never rewrites, and reports every key as a browse URL. Edits after approval → back to step 3.
 
 Anything that creates, edits, comments, assigns or transitions is a write and needs approval of the specific change; reads never do.
 </flow>
@@ -38,7 +38,7 @@ Titles, breakdown order, description style: `references/subtask-patterns.md`.
 </subtasks>
 
 <policy>
-Delivery enforces this before any create/edit/transition (`agents/_systems/jira/write.md` → pre-write check). Draft so it passes.
+Publish enforces this before any create/edit/transition (`agents/_systems/jira/write.md` → pre-write check). Draft so it passes.
 
 - **Project:** all issues go to Mina Sidor (MS).
 - **Team:** every issue (story, subtask, bug, task) has a Teamy Team, **Magica** or **Merlin**. Ask the user if not obvious from context.
@@ -59,7 +59,7 @@ Refining an existing story: Research reads it (key, summary, status, verbatim de
 - Sized for one sprint; team assigned
 - Subtasks technical, prefixed, 0.5–2 days; all AC covered; `[TEST]` subtask exists
 
-Present before/after (issues found; summary old → new; description changes; subtasks to add/modify), get approval, then Delivery rebuilds the description from the approved text — never from an edited flattened string.
+Present before/after (issues found; summary old → new; description changes; subtasks to add/modify), get approval, then Publish rebuilds the description from the approved text — never from an edited flattened string.
 
 Adding subtasks to an existing story: compare its AC with its existing subtasks, draft only the uncovered work (plus a missing `[TEST]`); new subtasks inherit the story's team.
 </refine>

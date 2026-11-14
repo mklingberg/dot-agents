@@ -34,7 +34,7 @@ Example: `feature/MS6375_account-cancellation` → `Account cancellation [MS6375
 **Body** — load `pr` and write the body with its template (Summary, Evidence, Merge Danger), then apply these rules on top:
 
 - **One line of why** above the Summary visual — the problem this solves, in reviewer terms. The work item has the detail.
-- **Evidence you observed, nothing else.** Take it from QA's report: before/after with absolute file paths under `/tmp/qa/...`. No QA run → `Not verified: <what would verify it>`.
+- **Evidence you observed, nothing else.** Take it from Verify's report: before/after with absolute file paths under `/tmp/verify/...`. Verify not run → `Not verified: <what would verify it>`.
 - **Blast radius names who and how many** — consumers, customers, money, data — not a single word.
 - **One-way doors by default:** DB schema migrations, removing a feature flag (service per `SKILL.md` `<config>`) or its fallback path, breaking a public API or message contract, and anything that leaves the building — customer emails, notifications, invoices, payments. Rolling back the commit doesn't unsend them.
 - **Domain language**: load `domain-knowledge`; there is no `GLOSSARY.md`.
@@ -52,7 +52,7 @@ Example: `feature/MS6375_account-cancellation` → `Account cancellation [MS6375
 
 | Platform | Rendering limits | Notes |
 |---|---|---|
-| azdo | No Mermaid (renders as a raw code block) — use pseudocode, call tree, file tree or `diff`. Description ≤ 4000 characters; one visual, not a gallery. | Screenshots as attachments (via Delivery) |
+| azdo | No Mermaid (renders as a raw code block) — use pseudocode, call tree, file tree or `diff`. Description ≤ 4000 characters; one visual, not a gallery. | Screenshots as attachments (via Publish) |
 | github | Mermaid renders | No `_systems/github` yet |
 
 ## Step 4 — Approve
@@ -77,13 +77,13 @@ Handle edits inline. Do not proceed on silence.
 
 ## Step 5 — Push and dispatch
 
-On approval, main pushes the branch (`git push -u origin <source>`), then dispatches Delivery with `user approved: open PR`, the exact title, body and target, and the evidence file paths. Delivery creates the PR verbatim and never pushes.
+On approval, main pushes the branch (`git push -u origin <source>`), then dispatches Publish with `user approved: open PR`, the exact title, body and target, and the evidence file paths. Publish creates the PR verbatim and never pushes.
 
-Apply the config's platform limits; say plainly what Delivery couldn't do so the user can finish it in the web UI.
+Apply the config's platform limits; say plainly what Publish couldn't do so the user can finish it in the web UI.
 
 <success_criteria>
 - [ ] Review run or confirmed, blocking issues resolved or recorded
 - [ ] Evidence observed, or `Not verified: …`
 - [ ] User approved exact title, body and target
-- [ ] Branch pushed by main, PR created by Delivery
+- [ ] Branch pushed by main, PR created by Publish
 </success_criteria>

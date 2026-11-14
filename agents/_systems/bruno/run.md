@@ -1,6 +1,6 @@
 # Bruno — run
 
-Requests and flows for QA: seed test people, create purchases, notify accounts/installments, inspect via PublicWebApi. Setup, prerequisites, secrets, environments: `config.md`. Time travel and ComposR checks: `diagnose.md`.
+Requests and flows for Verify: seed test people, create purchases, notify accounts/installments, inspect via PublicWebApi. Setup, prerequisites, secrets, environments: `config.md`. Time travel and ComposR checks: `diagnose.md`.
 
 ## Recipe: create a customer and add a purchase
 

@@ -1,6 +1,6 @@
 # Azure DevOps — write recipes
 
-Mutating calls. **Delivery only.** Values, auth, scopes: `config.md` (run its setup block; verify auth and identity first). Reads: `read.md`. PR drafting and review-reply rules: skill `git-workflow`.
+Mutating calls. **Publish only.** Values, auth, scopes: `config.md` (run its setup block; verify auth and identity first). Reads: `read.md`. PR drafting and review-reply rules: skill `git-workflow`.
 
 ## Rules
 

@@ -1,6 +1,6 @@
 # Debug — Azure DevOps build failure
 
-Read-only: from "the build is red" to the root-cause error. Auth, org/project, endpoints: `~/.agents/agents/_systems/azdo/config.md` (setup block, auth states) and `read.md` (D10–D12). **Never write files** — logs are huge and plain text, so pipe them, never redirect to disk. Never fix, re-queue or cancel (re-queue is Delivery: `_systems/azdo/write.md`).
+Read-only: from "the build is red" to the root-cause error. Auth, org/project, endpoints: `~/.agents/agents/_systems/azdo/config.md` (setup block, auth states) and `read.md` (D10–D12). **Never write files** — logs are huge and plain text, so pipe them, never redirect to disk. Never fix, re-queue or cancel (re-queue is Publish: `_systems/azdo/write.md`).
 
 ## 1. Locate the failing build
 

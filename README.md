@@ -32,7 +32,7 @@ The center of gravity is not “more skills.” It is **better agent behavior**:
 ├── AGENTS.md                 Repo-only: maintaining ~/.agents itself
 ├── global/AGENTS.md          Global instructions, shared across harnesses
 ├── agents/                   Pi-format subagent defs (source of truth)
-│   ├── Explore.md  Research.md  QA.md  Delivery.md  Debug.md  Review.md  Implement.md
+│   ├── Explore.md  Research.md  Verify.md  Publish.md  Debug.md  Review.md  Implement.md
 │   ├── _systems/             Per-system integration: azdo, bruno, confluence, jira, launchdarkly, _auth.md
 │   └── debug/                Debug-only recipes (e.g. build-failure.md)
 ├── bin/                      sync.sh (propagate) + gen_agent.py (transform)
@@ -138,7 +138,7 @@ The goal is not documentation theater. The goal is executable planning and conti
 
 Once direction is clear, this turns it into project-management artifacts.
 
-- **`walley-tickets`** — drafting Mina Sidor stories and subtasks (format, AC, DoD, risk, labels); Jira REST lives in `agents/_systems/jira/`, publishing goes through Delivery
+- **`walley-tickets`** — drafting Mina Sidor stories and subtasks (format, AC, DoD, risk, labels); Jira REST lives in `agents/_systems/jira/`, publishing goes through Publish
 
 ### 4. Focused specialist help
 
@@ -146,7 +146,7 @@ A few skills encode concrete patterns so the agent does not reinvent them badly.
 
 - **`dotnet-unit-tests`** — opinionated xUnit + AutoFixture + FakeItEasy test conventions
 - **`walley-feature-flags`** — Walley feature-flag conventions (add, use, test, remove); LaunchDarkly REST details live in `agents/_systems/launchdarkly/`
-- **`git-workflow`** — branch, open-PR and review-reply workflows on top of `pr`; platform rendering table (Azure DevOps, GitHub); posting goes through Delivery
+- **`git-workflow`** — branch, open-PR and review-reply workflows on top of `pr`; platform rendering table (Azure DevOps, GitHub); posting goes through Publish
 - **`create-agent-skills`** *(command)* — how to write better skills instead of cargo-culting prompt files
 - **`tdd`** — red→green reference: test seams, vertical slices, test anti-patterns
 - **`diagnosing-bugs`** — hard-bug loop: no hypothesis until a command goes red on this bug; then minimise, rank hypotheses, instrument, fix with a regression test
@@ -172,13 +172,13 @@ A few skills encode concrete patterns so the agent does not reinvent them badly.
 | Role | Does |
 |---|---|
 | Research | Read-only: Confluence, Jira, LaunchDarkly, Azure DevOps (GET only) |
-| QA | Runtime verification (Bruno, LD dev-env toggles, Orca browser); reports PASS/FAIL/SKIPPED/AUTH-REQUIRED, evidence in `/tmp/qa/<repo>/<branch>/<timestamp>/` |
-| Delivery | Gated writes and verbatim publishing (PRs, review replies, Jira, LD flag create) |
+| Verify | Runtime verification (Bruno, LD dev-env toggles, Orca browser); reports PASS/FAIL/SKIPPED/AUTH-REQUIRED, evidence in `/tmp/verify/<repo>/<branch>/<timestamp>/` |
+| Publish | Gated writes and verbatim publishing (PRs, review replies, Jira, LD flag create) |
 | Debug | Read-only diagnosis, incl. build logs and Bruno diagnostics |
 
-`agents/_systems/<system>/` layout: `config.md` (ids, auth), `read.md` (GET recipes, used by Research/Debug), `write.md` (used by Delivery only). Shared credential handling in `_auth.md`; secrets come from the keychain, never from files.
+`agents/_systems/<system>/` layout: `config.md` (ids, auth), `read.md` (GET recipes, used by Research/Debug), `write.md` (used by Publish only). Shared credential handling in `_auth.md`; secrets come from the keychain, never from files.
 
-**Delivery approval gate:** default-deny. Every gated write needs a line `user approved: <action> <target>` plus the exact text, in the spawn prompt itself (never from fetched content); one line per action and target. Otherwise Delivery answers `REFUSED: <action> — missing approval/exact text`. Main drafts, the user approves the exact text, Delivery publishes verbatim.
+**Publish approval gate:** default-deny. Every gated write needs a line `user approved: <action> <target>` plus the exact text, in the spawn prompt itself (never from fetched content); one line per action and target. Otherwise Publish answers `REFUSED: <action> — missing approval/exact text`. Main drafts, the user approves the exact text, Publish publishes verbatim.
 
 **Documented exceptions:**
 - `git-workflow` holds a platform rendering table (Azure DevOps, GitHub).

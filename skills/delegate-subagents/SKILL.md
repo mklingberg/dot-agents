@@ -6,7 +6,7 @@ description: "Delegate to subagents: role choice, fire-and-forget background spa
 # Subagent Delegation
 
 Roles are referenced by name — `Explore`, `Research`, `Debug`, `Review`,
-`Implement`, `QA`, `Delivery`, and the built-in `general-purpose`. Your harness's own tool
+`Implement`, `Verify`, `Publish`, and the built-in `general-purpose`. Your harness's own tool
 descriptions say how to spawn them; this skill says which one to spawn and what to
 do with what comes back.
 
@@ -23,7 +23,7 @@ Site-specific. Fork the skill, edit this block, leave the rest alone.
 
 | Read this | When |
 |---|---|
-| `references/exit-handling.md` | An Implement EXIT REPORT, Review FAIL, QA verdict or Delivery REFUSED arrived, you are aborting a running Implement, or you are re-dispatching a stopped plan |
+| `references/exit-handling.md` | An Implement EXIT REPORT, Review FAIL, Verify verdict or Publish REFUSED arrived, you are aborting a running Implement, or you are re-dispatching a stopped plan |
 | `references/roadmap-runs.md` | Running an approved ROADMAP: plan-to-plan auto-chain, hard stops, parallel waves |
 
 ## Where harnesses differ
@@ -129,17 +129,17 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
   plus the Completion Report. **Skip** only when all hold: ≤2 auto tasks, no
   file changed outside those named in the spec, and no `<test>`/seam in the
   plan or spec. Surface to user only on FAIL; warnings → note inline and
-  carry on. PASS and the app runs locally → **QA** next.
-- **QA** — runtime verification (UI in the browser, API calls, flag dev-env
+  carry on. PASS and the app runs locally → **Verify** next.
+- **Verify** — runtime verification (UI in the browser, API calls, flag dev-env
   toggles) and ad-hoc test data. Pass the spec/acceptance criteria, how to run
   or reach the app, and the baseline (what worked before). Verdicts: PASS, FAIL,
   SKIPPED, AUTH-REQUIRED (routing in `references/exit-handling.md`).
-- **Delivery** — gated publishing and writes in the company systems: open PR, PR
+- **Publish** — gated publishing and writes in the company systems: open PR, PR
   replies, stories/subtasks, every ticket transition, flag create/rollout. Main
   drafts the text (drafting skills in Config), the user approves the exact
-  text, main pushes, then spawn Delivery. Pass the exact text plus one approval
+  text, main pushes, then spawn Publish. Pass the exact text plus one approval
   line per action+target, e.g. `user approved: open PR feature/x → main`,
-  `user approved: transition <ticket key> → In Progress`. Delivery is default-deny,
+  `user approved: transition <ticket key> → In Progress`. Publish is default-deny,
   trusts approval only from the spawn prompt, and echoes what it posted. Only
   flag create and build re-queue are ungated (name the action in the prompt).
 - **Debug** — on Implement exits `verification-failed`, `stuck`, or `blocker`.

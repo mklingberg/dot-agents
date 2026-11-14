@@ -16,6 +16,6 @@ Subagents: Scope first — no launch under open decisions, though an approved pl
 
 Delegating to subagents: the `delegate-subagents` skill is required when an EXIT REPORT arrives, when running a roadmap, and before a parallel wave — read it earlier if the routing isn't obvious. Harness without skills: read `~/.agents/skills/delegate-subagents/SKILL.md`.
 
-UI/runtime changes: if the app runs locally, delegate verification to QA before reporting done.
+UI/runtime changes: if the app runs locally, delegate verification to Verify before reporting done.
 
 Walley: repo topology → skill `repo-index`, business domain → skill `domain-knowledge`. Don't answer from memory.

@@ -96,7 +96,7 @@ Waits are long — coding nodes routinely run tens of minutes. A wait that retur
 a checkpoint, and the node is still alive.
 
 ### 6. Land
-Main drafts one PR body per repo with `git-workflow`; the user approves the batch (exact texts). Then spawn Delivery to open the PRs in DAG order, one `user approved: open PR <branch> → <target>` line per PR. Reviewers from `INDEX.md`'s Ownership table can't be set (no Identity scope): list them in the report for manual add. For a repo owned by another team,
+Main drafts one PR body per repo with `git-workflow`; the user approves the batch (exact texts). Then spawn Publish to open the PRs in DAG order, one `user approved: open PR <branch> → <target>` line per PR. Reviewers from `INDEX.md`'s Ownership table can't be set (no Identity scope): list them in the report for manual add. For a repo owned by another team,
 the pull request is this feature's terminal state: that team reviews, approves, and operates
 what merges. Report the owning reviewer from `INDEX.md`'s Ownership table, and treat
 downstream nodes as unblocked rather than waiting on their release.

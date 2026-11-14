@@ -1,6 +1,6 @@
-# Exit Handling — Implement EXIT REPORTs, Review FAILs, QA/Delivery results, abort, re-invocation
+# Exit Handling — Implement EXIT REPORTs, Review FAILs, Verify/Publish results, abort, re-invocation
 
-Read when an Implement EXIT REPORT, a Review FAIL, a QA verdict or a Delivery REFUSED arrives, or when re-dispatching
+Read when an Implement EXIT REPORT, a Review FAIL, a Verify verdict or a Publish REFUSED arrives, or when re-dispatching
 a stopped plan.
 
 ## Implement Exit Routing
@@ -42,15 +42,15 @@ types: `auto`, `checkpoint:human-verify`, `checkpoint:decision`,
   then re-dispatch Implement with the chosen fix.
 - **Plan/spec wrong**: ask the user.
 
-## QA and Delivery routing
+## Verify and Publish routing
 
 | Result | Route |
 |---|---|
-| QA `FAIL` | Like Review FAIL: Debug with QA's output → Implement. After one retry still FAIL → user |
-| QA `SKIPPED` | Report the reason to the user; never claim verified |
-| QA `AUTH-REQUIRED` | Hard stop: ask the user to log in / connect VPN |
-| Delivery `REFUSED: <action> — missing approval/exact text` | Obtain the user's approval of that action+target and exact text, or fix the prompt, then re-spawn. Never fabricate approval |
-| Delivery API failure (Limitations) | Report to the user |
+| Verify `FAIL` | Like Review FAIL: Debug with Verify's output → Implement. After one retry still FAIL → user |
+| Verify `SKIPPED` | Report the reason to the user; never claim verified |
+| Verify `AUTH-REQUIRED` | Hard stop: ask the user to log in / connect VPN |
+| Publish `REFUSED: <action> — missing approval/exact text` | Obtain the user's approval of that action+target and exact text, or fix the prompt, then re-spawn. Never fabricate approval |
+| Publish API failure (Limitations) | Report to the user |
 
 ## Aborting a Running Implement
 

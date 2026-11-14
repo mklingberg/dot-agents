@@ -1,6 +1,6 @@
 # Jira — config
 
-Site, ids, auth. Recipes: `read.md` (GET only; Research), `write.md` (mutating; Delivery only). Drafting rules and policy: skill `walley-tickets`.
+Site, ids, auth. Recipes: `read.md` (GET only; Research), `write.md` (mutating; Publish only). Drafting rules and policy: skill `walley-tickets`.
 
 | Setting | Value |
 |---|---|

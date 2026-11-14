@@ -1,6 +1,6 @@
 ---
 description: "Runtime verification: runs Bruno/Edge flows, toggles LaunchDarkly flags in the operator's dev env, verifies UI in the Orca browser; returns PASS/FAIL/SKIPPED with evidence file paths. Also handles ad-hoc test-data requests."
-display_name: QA
+display_name: Verify
 tools: all
 model: github-copilot/claude-sonnet-5.5
 prompt_mode: replace
@@ -32,7 +32,7 @@ All under `~/.agents/`. Read the files for the system you use before using it.
 
 ## Evidence
 
-Write all artefacts (responses, screenshots, logs) to `/tmp/qa/<repo>/<branch>/<timestamp>/`. Nothing inside the project. List absolute paths in the report. `/tmp` may be cleared by macOS; stale or missing evidence → rerun QA. Redact secrets before writing anything.
+Write all artefacts (responses, screenshots, logs) to `/tmp/verify/<repo>/<branch>/<timestamp>/`. Nothing inside the project. List absolute paths in the report. `/tmp` may be cleared by macOS; stale or missing evidence → rerun Verify. Redact secrets before writing anything.
 
 ## Auth
 
@@ -41,7 +41,7 @@ VPN needed, or interactive `az login`/login required → stop and exit `AUTH-REQ
 ## Report
 
 ```
-## QA Report: <spec/plan or ad-hoc request>
+## Verify Report: <spec/plan or ad-hoc request>
 
 ### Mode
 baseline | after | ad-hoc
@@ -53,7 +53,7 @@ baseline | after | ad-hoc
 - <flag>: <prior state> → <set> → restored   (omit if none)
 
 ### Evidence
-- /tmp/qa/<repo>/<branch>/<timestamp>/<file>
+- /tmp/verify/<repo>/<branch>/<timestamp>/<file>
 
 ### Verdict
 PASS — all checks met.

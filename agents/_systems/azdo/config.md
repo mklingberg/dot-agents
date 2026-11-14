@@ -1,6 +1,6 @@
 # Azure DevOps — config
 
-Org, project, auth. Recipes: `read.md` (GET only; Research, Debug), `write.md` (mutating; Delivery only). PR/review workflow and etiquette: skill `git-workflow`.
+Org, project, auth. Recipes: `read.md` (GET only; Research, Debug), `write.md` (mutating; Publish only). PR/review workflow and etiquette: skill `git-workflow`.
 
 | Setting | Value |
 |---|---|

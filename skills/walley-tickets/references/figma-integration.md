@@ -39,7 +39,7 @@ Extract fileKey and nodeId from Figma URLs:
    - Layout and interactions → inform acceptance criteria
    - Annotations from designers → capture as notes or constraints
 
-3. **Include in story description** — as Markdown (Delivery converts it to ADF on publish):
+3. **Include in story description** — as Markdown (Publish converts it to ADF on publish):
    a `## Design` heading with a short prose description, then a `## Links`
    heading with the Figma URL as a Markdown link.
 

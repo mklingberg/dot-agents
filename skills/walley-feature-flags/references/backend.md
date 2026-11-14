@@ -27,7 +27,7 @@ public class JIMS5690_Missing_Duedate_From_Mx : FeatureFlag<bool>
 1. Get the Jira ticket number and a PascalCase description (ask if missing).
 2. Search for an existing `: FeatureFlag<bool>` class; create the new file next to it with its namespace.
 3. Generate the GUID with `uuidgen` (lowercase) and put it in `Keyname`.
-4. Hand the service half to Delivery: create the flag (off) with name = class name and key = `Keyname`.
+4. Hand the service half to Publish: create the flag (off) with name = class name and key = `Keyname`.
 
 Done when the flag exists in both places and no other flag already carries the ticket number.
 
@@ -129,6 +129,6 @@ Precondition: the flag is on and verified in production, and the user confirms m
 4. Delete the flag class file.
 5. Tests: delete disabled-path tests, delete the `A.CallTo(() => …IsFeatureEnabled<JIMS####_…>(…))` setups, drop an unused `[Frozen] IFeatureFlagProvider` parameter.
 6. `dotnet build` and `dotnet test`.
-7. Service half, after the removal PR merges: Research checks the flag is dead (`lastRequested`), Delivery archives it (archive, delete only when the user said delete).
+7. Service half, after the removal PR merges: Research checks the flag is dead (`lastRequested`), Publish archives it (archive, delete only when the user said delete).
 
 Done when: no `IsFeatureEnabled<T>()` calls or class file remain, enabled path inline, disabled path gone, build and tests pass.

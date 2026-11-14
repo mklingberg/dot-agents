@@ -25,4 +25,4 @@ How Walley writes feature flags, in any stack. These are conventions for the cod
 
 ## Operations
 
-Operations against the flag service itself (create the flag, check its state or last evaluation, toggle, roll out, archive) are done by role agents, not inline: Research reads state, Delivery creates (off) and rolls out. When the code side needs one of these, hand it off instead of calling the service.
+Operations against the flag service itself (create the flag, check its state or last evaluation, toggle, roll out, archive) are done by role agents, not inline: Research reads state, Publish creates (off) and rolls out. When the code side needs one of these, hand it off instead of calling the service.

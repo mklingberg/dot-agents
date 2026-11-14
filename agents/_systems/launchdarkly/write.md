@@ -1,11 +1,11 @@
 # LaunchDarkly — write recipes (mutating)
 
-Delivery and QA only. Setup, policy and environment rules are in `config.md`; verify auth with `read.md` → "Who am I" before the first write. No dry-run, no undo.
+Publish and Verify only. Setup, policy and environment rules are in `config.md`; verify auth with `read.md` → "Who am I" before the first write. No dry-run, no undo.
 
 | Action | Gate |
 |---|---|
 | Create flag (starts off everywhere) | **ungated** — no approval needed, only when the spawn prompt explicitly asks |
-| Toggle/target in `$LD_DEV_ENV` | **ungated for QA only** (Delivery refuses: out of scope); record the prior state first and restore it afterwards |
+| Toggle/target in `$LD_DEV_ENV` | **ungated for Verify only** (Publish refuses: out of scope); record the prior state first and restore it afterwards |
 | Toggle/target in `ci`, `uat` | **gated** — approval with flag key + name, environment list, instruction |
 | Rollout / any targeting change in `production` | **gated** — same approval; production last, after `ci` and `uat` verified |
 | Rename / retag | **gated** |

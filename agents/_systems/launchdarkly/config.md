@@ -1,6 +1,6 @@
 # LaunchDarkly — config
 
-Project, ids, environments, auth and policy. Recipes: `read.md` (GET only), `write.md` (mutating; Delivery/QA only).
+Project, ids, environments, auth and policy. Recipes: `read.md` (GET only), `write.md` (mutating; Publish/Verify only).
 
 | Setting | Value |
 |---|---|

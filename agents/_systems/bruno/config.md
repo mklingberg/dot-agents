@@ -13,7 +13,7 @@ the repo: environment × market table with partner IDs, `invoice_type` codes per
 template locations, ready-made scenario folders, old vs new dunning, partner selection, variable
 ownership. This skill covers only how to get started and the recipes.
 
-Recipes: `run.md` (requests and flows; QA, ad-hoc test data), `diagnose.md` (ComposR / Azure Table checks, time travel; Debug). Secrets: `~/.agents/agents/_systems/_auth.md` (keychain mechanism; Bruno's own secrets live in Azure Key Vault, below).
+Recipes: `run.md` (requests and flows; Verify, ad-hoc test data), `diagnose.md` (ComposR / Azure Table checks, time travel; Debug). Secrets: `~/.agents/agents/_systems/_auth.md` (keychain mechanism; Bruno's own secrets live in Azure Key Vault, below).
 
 ## Prerequisites — callers exit `auth-required`, never prompt
 

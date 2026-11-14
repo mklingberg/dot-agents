@@ -103,7 +103,7 @@ Systems in this domain are reached through roles, not skills. Delegate rather th
 | tickets, stories, JQL | Research |
 | PRs, builds, pipelines | Research |
 | feature flag state per environment | Research |
-| exercising flows locally against test data | QA |
+| exercising flows locally against test data | Verify |
 
 Other routing: `repo-index` for which repos or components exist, who owns them, what depends on what; `coordinate-cross-repo` for executing a change across several repos.
 
