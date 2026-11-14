@@ -95,7 +95,7 @@ public sealed class OrderQuery
 - Pagination: always cap with `MaxPageSize`. Never expose unbounded `[UsePaging]`.
 - Field-level `[Authorize(Policy = "...")]` — top-level auth misses sub-fields.
 
-For deeper coverage see `review-code` skill's `references/csharp-backend.md` HotChocolate section.
+For deeper coverage see `code-review` skill's `references/csharp-backend.md` HotChocolate section.
 
 ---
 

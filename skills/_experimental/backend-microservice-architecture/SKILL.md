@@ -90,11 +90,10 @@ The defaults the skill recommends, current as of 2026. Override per-brief when j
 </defaults>
 
 <see_also>
-- `create-feature-branch` — start the work on a properly-named branch.
+- `git-workflow` — start the work on a properly-named branch, and open the PR.
 - `create-tests-autofixture` — slice tests using xUnit + AutoFixture + FakeItEasy.
-- `review-code` — pre-PR review against C#/.NET conventions.
-- `azure-devops` — open the PR in Azure DevOps.
-- `create-feature-flags` — gate rollout via LaunchDarkly when shipping behind a flag.
+- `code-review` — pre-PR review against C#/.NET conventions.
+- `walley-feature-flags` — gate rollout behind a flag when shipping behind a flag.
 </see_also>
 
 <reference_index>

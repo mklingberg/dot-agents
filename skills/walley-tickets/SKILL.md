@@ -48,7 +48,7 @@ Delivery enforces this before any create/edit/transition (`agents/_systems/jira/
 - **Two scales exist; use the labels.** The org policy *Riskhantering* describes a Critical–Info scale in "riskfältet" (acceptance at medium or higher, assessed at refinement as part of Definition of Ready). The team DoD implements it as the `Risklevel-1–5` labels with the threshold at ≥3. The labels are what MS issues carry and the DoD is newer, so follow the labels. "The risk field" / Critical/High/Medium means the same policy under its older name — don't invent a Jira field.
 - **Story points:** never part of a draft; the MS Story screen has none.
 
-Sources (confluence skill reads them): Definition Of Done (DOD), space `TM`, page `30867490` (updated 2025-03-04) · Riskhantering, space `Payments`, page `4242636856` (updated 2023-12-20).
+Sources (Research reads them via `agents/_systems/confluence/`): Definition Of Done (DOD), space `TM`, page `30867490` (updated 2025-03-04) · Riskhantering, space `Payments`, page `4242636856` (updated 2023-12-20).
 </policy>
 
 <refine>

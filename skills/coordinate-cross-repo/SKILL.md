@@ -71,7 +71,7 @@ Write the result to `<root>/.planning/features/<ticket>/ROADMAP.md` from
 Cap concurrent workers at 4.
 
 ### 3. Prepare a checkout per repo
-**isolate** each repo on its own branch. Branch names come from `create-feature-branch`, so
+**isolate** each repo on its own branch. Branch names come from `git-workflow`, so
 every repo in the feature carries the same ticket and the set is recognisable in a branch
 listing.
 
@@ -96,9 +96,9 @@ Waits are long — coding nodes routinely run tens of minutes. A wait that retur
 a checkpoint, and the node is still alive.
 
 ### 6. Land
-Open pull requests via `azure-devops` in DAG order. For a repo owned by another team,
+Main drafts one PR body per repo with `git-workflow`; the user approves the batch (exact texts). Then spawn Delivery to open the PRs in DAG order, one `user approved: open PR <branch> → <target>` line per PR. Reviewers from `INDEX.md`'s Ownership table can't be set (no Identity scope): list them in the report for manual add. For a repo owned by another team,
 the pull request is this feature's terminal state: that team reviews, approves, and operates
-what merges. Record the reviewer from `INDEX.md`'s Ownership table, report it, and treat
+what merges. Report the owning reviewer from `INDEX.md`'s Ownership table, and treat
 downstream nodes as unblocked rather than waiting on their release.
 
 ### 7. Report

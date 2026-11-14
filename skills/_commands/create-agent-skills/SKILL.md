@@ -184,7 +184,7 @@ Non-obvious facts that bite skill authors. Add to this list whenever a skill pro
 - **Avoid menus without defaults** — "use pypdf, pdfplumber, or PyMuPDF" wastes tokens; pick one default and mention alternatives briefly.
 - **Procedures generalise, declarations don't** — teach how to approach a class of problems, not what to produce for one instance.
 - **Sibling skills with overlapping triggers must name each other** — e.g. `to-prd` vs `create-a-prd` — at least one description must say "for X, use other-skill".
-- **Secrets come from the keychain, never the skill text** — read them into an env var at call time and refill from the keychain when empty (see `jira`, `azure-devops`). Never echo a token back.
+- **Secrets come from the keychain, never the skill text** — read them into an env var at call time and refill from the keychain when empty (see `agents/_systems/_auth.md`). Never echo a token back.
 </gotchas>
 
 <description_authoring>
@@ -210,7 +210,7 @@ Non-obvious facts that bite skill authors. Add to this list whenever a skill pro
 
 **Examples:**
 - ✅ `Write xUnit + AutoFixture + FakeItEasy unit tests for C#. Triggers: 'write tests', 'test this handler/validator/service'.`
-- ✅ `Open a PR in Azure DevOps from a feature branch. Runs review-code first. Triggers: 'open PR', 'create PR', 'ready to merge'.`
+- ✅ `Open a PR in Azure DevOps from a feature branch. Runs code-review first. Triggers: 'open PR', 'create PR', 'ready to merge'.`
 - ❌ `Expert guidance for creating, writing, building, and refining Claude Code Skills.` (selling, no triggers)
 - ❌ `Helps with documents` (no scope, no triggers)
 
