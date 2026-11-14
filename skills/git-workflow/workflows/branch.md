@@ -1,7 +1,4 @@
----
-name: create-feature-branch
-description: "Create a git feature branch with project naming convention. Triggers: starting a Jira ticket, 'create a branch', 'new branch', 'start working on [ticket]'."
----
+# Workflow — Create a feature branch
 
 <objective>
 Create a correctly named git feature branch for a Jira ticket and switch to it.

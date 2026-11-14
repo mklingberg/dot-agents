@@ -1,0 +1,89 @@
+# Workflow — Open a pull request
+
+<objective>
+Take the current feature branch from review to an open PR. Never skip the review gate. Never open the PR without the user approving the exact title, body and target branch.
+</objective>
+
+## Step 1 — Read git context
+
+```bash
+git branch --show-current                        # source branch
+git log --oneline origin/HEAD..HEAD              # commits not yet in target
+git diff --stat origin/HEAD..HEAD                # changed files
+git remote show origin | grep "HEAD branch"      # target, if unclear
+```
+
+## Step 2 — Review gate
+
+Ask: "Has this branch already been reviewed?"
+
+**If no or unsure** → load `code-review` now, scoped to all changed files vs. the target branch, focused on blocking issues.
+
+- Blocking issues found → present them, ask "fix first, or proceed anyway?"
+  - fix first → stop
+  - proceed anyway → record them in the PR body under `⚠️ Known issues`
+- No blocking issues → continue
+
+**If yes** → ask whether anything blocking was found, same gate.
+
+## Step 3 — Draft title and body
+
+**Title** — derive from the branch name: strip the type prefix, split on `_`, the ticket becomes a suffix, kebab-case becomes sentence case, max ~72 chars. Format: `Short description [TicketNo]`.
+Example: `feature/MS6375_account-cancellation` → `Account cancellation [MS6375]`
+
+**Body** — load `pr` and write the body with its template (Summary, Evidence, Merge Danger), then apply these rules on top:
+
+- **One line of why** above the Summary visual — the problem this solves, in reviewer terms. The work item has the detail.
+- **Evidence you observed, nothing else.** Take it from QA's report: before/after with absolute file paths under `/tmp/qa/...`. No QA run → `Not verified: <what would verify it>`.
+- **Blast radius names who and how many** — consumers, customers, money, data — not a single word.
+- **One-way doors by default:** DB schema migrations, removing a LaunchDarkly flag or its fallback path, breaking a public API or message contract, and anything that leaves the building — customer emails, notifications, invoices, payments. Rolling back the commit doesn't unsend them.
+- **Domain language**: load `domain-knowledge`; there is no `GLOSSARY.md`.
+- Append, when non-empty:
+  ```markdown
+  ## ⚠️ Known issues
+  [blocking issues the user chose to merge anyway, from Step 2]
+
+  ## Related work items
+  [#12345]
+  ```
+- **Persona:** published as the user — no filler, no self-congratulation, no apologising for the diff size.
+
+### Platform rendering
+
+| Platform | Rendering limits | Notes |
+|---|---|---|
+| azdo | No Mermaid (renders as a raw code block) — use pseudocode, call tree, file tree or `diff`. Description ≤ 4000 characters; one visual, not a gallery. | Screenshots as attachments (via Delivery) |
+| github | Mermaid renders | No `_systems/github` yet |
+
+## Step 4 — Approve
+
+```
+📋 PR Preview
+─────────────────────────────────────────
+Title:       [title]
+Source:      [source]
+Target:      [target]
+Draft:       No
+Reviewers:   (none — add?)
+Work items:  (none — add?)
+
+Body:
+[rendered]
+─────────────────────────────────────────
+Proceed? (yes / edit title / edit body / add work items / make draft)
+```
+
+Handle edits inline. Do not proceed on silence.
+
+## Step 5 — Push and dispatch
+
+On approval, main pushes the branch (`git push -u origin <source>`), then dispatches Delivery with `user approved: open PR`, the exact title, body and target, and the evidence file paths. Delivery creates the PR verbatim and never pushes.
+
+Reviewers can't be added (the PAT lacks Identity scope) — Delivery reports it; say so plainly so the user can add them in the web UI.
+
+<success_criteria>
+- [ ] Review run or confirmed, blocking issues resolved or recorded
+- [ ] Evidence observed, or `Not verified: …`
+- [ ] User approved exact title, body and target
+- [ ] Branch pushed by main, PR created by Delivery
+</success_criteria>
