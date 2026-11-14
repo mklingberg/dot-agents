@@ -57,4 +57,15 @@ for src in "$AG"/agents/*.md; do
   echo "  gen  $COPILOT/agents/$lower.agent.md"
 done
 
+# Prune stale generated agents: only files carrying gen_agent.py's marker whose
+# source agents/<Name>.md no longer exists. Unmarked (user) files are never touched.
+for f in "$CLAUDE"/agents/*.md "$COPILOT"/agents/*.agent.md; do
+  [ -f "$f" ] || continue
+  srcname="$(sed -n 's/^<!-- generated-by: ~\/\.agents\/bin\/sync\.sh; source: agents\/\(.*\) -->$/\1/p' "$f" | head -1)"
+  [ -n "$srcname" ] || continue
+  if [ ! -f "$AG/agents/$srcname" ]; then rm "$f"; echo "  prune $f (source $srcname removed)"; fi
+done
+# Pi: prune broken symlinks (sources removed)
+find "$PI/agents" -maxdepth 1 -type l ! -exec test -e {} \; -print -delete | sed 's/^/  prune /'
+
 echo "done."

@@ -8,7 +8,7 @@ fields that genuinely diverge across harnesses (name, tools vocabulary, model)
 and drop Pi-only keys the target ignores anyway. Body is passed through — bodies
 are written in harness-agnostic capability language.
 """
-import sys, re
+import sys, re, os
 
 # Pi built-in tool token -> target vocabulary. None = drop (covered by another tool).
 TOOLS = {
@@ -62,7 +62,7 @@ def map_tools(raw, target):
     return ", ".join(out)
 
 
-def emit(fm, body, target):
+def emit(fm, body, target, src=""):
     name = fm.get("display_name") or "agent"
     desc = fm.get("description", "").strip()
     lines = ["---"]
@@ -80,10 +80,12 @@ def emit(fm, body, target):
     if tools is not None:
         lines.append(f"tools: {tools}")
     lines.append("---")
+    # Marker: lets sync.sh prune generated files whose source was removed.
+    lines.append(f"<!-- generated-by: ~/.agents/bin/sync.sh; source: agents/{os.path.basename(src)} -->")
     return "\n".join(lines) + "\n" + body
 
 
 if __name__ == "__main__":
     src, target = sys.argv[1], sys.argv[2]
     fm, body = parse(src)
-    sys.stdout.write(emit(fm, body, target))
+    sys.stdout.write(emit(fm, body, target, src))
