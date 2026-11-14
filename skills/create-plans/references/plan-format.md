@@ -62,7 +62,7 @@ Should be testable without subjective judgment.
 <field name="test" optional="true">
 **What it is**: One red → green slice for a behaviour task: the seam, the assertion, the command. Unit tests only. Repeat per slice.
 
-**Good**: `<test seam="CreateInvoiceHandler.Handle">duplicate ref → DuplicateReference error — run: dotnet test --filter CreateInvoiceHandlerTests</test>`
+**Good**: `<test seam="CreateInvoiceHandler.Handle">duplicate ref → DuplicateReference error — run: dotnet test --filter CreateInvoiceHandlerTests</test>`, and beside the happy path its failure cases as their own slices: `<test seam="LoadAccountsHandler.Handle">101 ids → two calls of 100 and 1 — run: …</test>`
 
 **Bad**: `<test seam="POST /api/invoices">` (integration level — belongs in `<verify>`), `<test seam="InvoiceRepository.Insert">` for handler behaviour (internal collaborator), one `<test>` bundling separate rules (dedup + validation + formatting), "add tests"
 

@@ -13,6 +13,7 @@ Do NOT interview the user — context is already established.
 - **2-3 tasks max per PLAN.md.** Split by subsystem or dependency order if more.
 - **Task types:** `auto` = Claude can do it via CLI/API/tool. `checkpoint:human-verify` = Claude did it, human confirms visually. `checkpoint:decision` = human must choose before proceeding.
 - **Testable behaviour → vertical slice.** For a task that builds or fixes behaviour, add one `<test>` per slice: the **seam** (public interface of the unit where the behaviour is observed), the assertion, and the command that runs it. One slice = one behaviour that the slice's implementation makes true: inputs sharing one rule may share a slice (a Theory over null/""/blank), separate rules get separate slices. `<test>` is **unit tests only** — the command filters to that test and runs in seconds; the tdd skill's integration-test branch doesn't apply here. `<verify>` runs that command. Implement owns the red → green loop; `<action>` describes the implementation only.
+- **Failure cases.** For each behaviour, ask what breaks it, and give each case that applies its own slice: limits (empty, at the cap, one past it), cancellation and timeouts, flag off and on, missing/null/duplicate input, re-runs, ordering. Defects that escaped earlier plans were these cases, rarely the happy path. Unsure whether a case applies → `assumes:`.
 - **Coverage.** Every behaviour named in `<action>` or `<done>` has its own `<test>` or a `<verify>` check. A behaviour with neither belongs in a slice or out of the plan.
 - **Guards.** Behaviour that already works and the task must not break (typical in bug fixes: the neighbouring cases) gets `<test seam="…" guard="true">`: green from the start, no red run. Mark a guard only on evidence you read; unsure → leave it unmarked. Implement decides on the first run; a wrong label costs a Deviations note, not a stop.
 - **Seams are your call.** Derive each seam from what the conversation agreed: the unit's public boundary the behaviour crosses (handler, validator, domain service, exported function), preferring where the repo's existing unit tests already sit. Behaviour observable only end-to-end (HTTP, DB, UI) gets no `<test>`: put that check in `<verify>`/`<verification>`. Show it in the breakdown (step 4) with a one-line reason when the choice is close — showing is the agreement. Behaviour itself still unclear → the user and you aren't aligned yet: say so and send it back to grilling instead of writing the task.
@@ -46,6 +47,7 @@ Do NOT interview the user — context is already established.
    ### {phase}-01-PLAN.md — [Subsystem]
    1. [Task name] [auto/checkpoint]
       seam: [interface] → [asserted behaviour] ([reason, if close call])
+      fails on: [failure cases given their own slice]
       assumes: [decision not settled in the conversation] (omit if none)
    2. [Task name] [auto/checkpoint]
 
