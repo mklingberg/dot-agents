@@ -1,44 +1,14 @@
-# Azure DevOps REST recipes
+# Azure DevOps — read recipes
 
-Endpoint shapes, payloads, and response schemas are plain Azure DevOps — portable to
-any organisation. Only the concrete values below are environment-specific; set them
-from the `<config>` block in SKILL.md.
+GET only (Research, Debug). Values, auth, scopes, limitations: `config.md` — run its setup block first. Mutating calls: `write.md`.
 
-Recipes are marked `[VERIFIED]` (executed against a live Azure DevOps organisation)
-or `[DOCS-DERIVED]` (from Microsoft docs, not executed). Example ids, GUIDs, and repo
-names in responses are real captures kept as evidence — substitute your own.
+Recipes are `[VERIFIED]` (run against the live org) or `[DOCS-DERIVED]`. Example ids and names are real captures kept as evidence.
 
-```bash
-ORG="<organisation>"
-PROJ="<Project%20Name>"       # spaces → %20 in the path
-REPO="<repo-name>"
-PROJID="<project-guid>"       # required by some endpoints, see A4
-```
+Base: `https://dev.azure.com/{org}/{project}/_apis/git/repositories/{repo}/...?api-version=7.1`. The repo segment accepts a name or GUID; the project segment still needs encoding.
 
-Auth is HTTP basic with an **empty username** and the PAT as password:
-`curl -s -u ":$AZURE_DEVOPS_PAT" ...`
+## 0. Project GUID `[VERIFIED]`
 
-If `$AZURE_DEVOPS_PAT` is empty, the process started before the login publisher ran —
-fill it from the keychain rather than giving up:
-```bash
-. ~/.config/secrets/secret-env.sh && secret_env AZURE_DEVOPS_PAT
-```
-
-Base: `https://dev.azure.com/{org}/{project}/_apis/git/repositories/{repo}/...?api-version=7.1`
-The repo segment accepts a name or a GUID; the project segment still needs encoding.
-
----
-
-## 0. URLs → org / project / repo `[VERIFIED]`
-
-```
-https://<user>@dev.azure.com/<org>/<Project%20Name>/_git/<repo>
-                             ^org  ^project           ^repo
-```
-PR web URL is the same prefix plus `/pullrequest/{id}`. `repository.webUrl` in API
-responses matches the remote URL prefix exactly.
-
-Resolve the project GUID once and prefer it — several endpoints require it:
+Several endpoints need it; resolve once:
 ```bash
 curl -s -u ":$AZURE_DEVOPS_PAT" "https://dev.azure.com/$ORG/_apis/projects?api-version=7.1" \
   | jq -r '.value[] | "\(.id)  \(.name)"'
@@ -106,9 +76,11 @@ curl -s -u ":$AZURE_DEVOPS_PAT" \
 
 ---
 
-## B. Pull request comments
+---
 
-### B5. List threads `[VERIFIED]`
+## B. Pull request comments (read)
+
+### B5. List threads (raw) `[VERIFIED]`
 ```bash
 curl -s -u ":$AZURE_DEVOPS_PAT" \
   "https://dev.azure.com/$ORG/$PROJ/_apis/git/repositories/$REPO/pullrequests/$PR/threads?api-version=7.1"
@@ -135,59 +107,22 @@ System thread:
 - `threadContext` is `null` for general PR comments, populated for file/line comments
   with `filePath` and `rightFileStart`/`rightFileEnd` (or `leftFile*` for the old side).
 
-### B6. New thread `[VERIFIED]`
+### B5a. Threads for Research — fixed output shape `[VERIFIED]`
+Use this form for PR comment research. Both filters are required: `commentType != "system"` drops branch-updated/policy notices; the author check drops bots posting as ordinary text (the diff-coverage bot posts `commentType: "text"`, author `Azure Pipelines Test Service`). Settled threads (`fixed`, `wontFix`, `closed`) are dropped; nothing left → say so, don't manufacture work.
 ```bash
-curl -s -u ":$AZURE_DEVOPS_PAT" -X POST \
+curl -s -u ":$AZURE_DEVOPS_PAT" \
   "https://dev.azure.com/$ORG/$PROJ/_apis/git/repositories/$REPO/pullrequests/$PR/threads?api-version=7.1" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "comments": [ { "parentCommentId": 0, "content": "...", "commentType": "text" } ],
-    "status": "active",
-    "threadContext": {
-      "filePath": "/src/File.cs",
-      "rightFileStart": { "line": 2, "offset": 1 },
-      "rightFileEnd":   { "line": 2, "offset": 6 }
-    }
-  }'
+  | jq '[.value[]
+      | select(.comments[0].commentType != "system")
+      | select(.comments[0].author.displayName
+               | test("Azure Pipelines|Microsoft\\.VisualStudio|Test Service|\\[.*\\]\\\\") | not)
+      | select(.status == "active" or .status == "pending")
+      | {id, status,
+         file: .threadContext.filePath,
+         line: .threadContext.rightFileStart.line,
+         comments: [.comments[] | {id, parentCommentId, author: .author.displayName, content}]}]'
 ```
-Omit `threadContext` entirely for a general PR-level comment.
-
-### B7. Reply to a thread `[VERIFIED]`
-Different sub-resource from thread creation. `parentCommentId` is the `id` of the
-comment being answered — the opening comment is `id: 1`.
-```bash
-curl -s -u ":$AZURE_DEVOPS_PAT" -X POST \
-  "https://dev.azure.com/$ORG/$PROJ/_apis/git/repositories/$REPO/pullrequests/$PR/threads/$THREAD/comments?api-version=7.1" \
-  -H "Content-Type: application/json" \
-  -d '{ "parentCommentId": 1, "content": "...", "commentType": "text" }'
-```
-
-### B8. Set thread status `[VERIFIED]` — this skill does not use it
-PATCH the thread, not a comment:
-```bash
-curl -s -u ":$AZURE_DEVOPS_PAT" -X PATCH \
-  "https://dev.azure.com/$ORG/$PROJ/_apis/git/repositories/$REPO/pullrequests/$PR/threads/$THREAD?api-version=7.1" \
-  -H "Content-Type: application/json" -d '{"status": "fixed"}'
-```
-Documented for completeness only. Whether threads may be resolved is a policy toggle in SKILL.md `<config>` — off by default.
-
----
-
-## C. Create a pull request
-
-### C9. Create `[VERIFIED for base fields]`
-```bash
-curl -s -u ":$AZURE_DEVOPS_PAT" -X POST \
-  "https://dev.azure.com/$ORG/$PROJ/_apis/git/repositories/$REPO/pullrequests?api-version=7.1" \
-  -H "Content-Type: application/json" \
-  -d '{ "sourceRefName": "refs/heads/<branch>", "targetRefName": "refs/heads/master",
-        "title": "...", "description": "..." }'
-```
-`[DOCS-DERIVED]` extra fields: `"isDraft": true`, `"reviewers": [{"id": "<identity-guid>"}]`,
-`"workItemRefs": [{"id": "12345"}]`. Reviewers need identity GUIDs, not emails.
-
-`az repos pr create` takes `--reviewers`/`--required-reviewers` by email and
-`--draft`/`--work-items` — simpler when reviewers are involved. `[DOCS-DERIVED]`
+Report per thread: thread id, status, file path + line, and per comment: id, parentCommentId, author, verbatim content. For file threads, quote the code at that line on the PR source branch.
 
 ---
 
@@ -236,43 +171,8 @@ Real example: the Docker task error above was a symptom; the log line ~509 showe
 `process "/bin/sh -c dotnet test ./MyWalley.sln --no-restore" did not complete successfully`
 — a failing test suite, not a Docker problem.
 
-### D13. Queue a build `[DOCS-DERIVED]`
-```bash
-curl -s -u ":$AZURE_DEVOPS_PAT" -X POST \
-  "https://dev.azure.com/$ORG/$PROJ/_apis/build/builds?api-version=7.1" \
-  -H "Content-Type: application/json" \
-  -d '{ "definition": { "id": <definitionId> }, "sourceBranch": "refs/heads/<branch>" }'
-```
-CLI equivalent: `az pipelines run --id <definitionId> --branch <branch>`.
-
 ---
-
-## PAT scopes and failure detection
-
-Identity check `[VERIFIED]` (note `-preview`):
-```bash
-curl -s -u ":$AZURE_DEVOPS_PAT" \
-  "https://dev.azure.com/$ORG/_apis/connectionData?api-version=7.1-preview" \
-  | jq -r '.authenticatedUser.properties.Account."$value"'
-```
-
-Scopes `[DOCS-DERIVED]`: read PRs/threads/policy → `vso.code`; post comments, create PR
-→ `vso.code_write`; read builds/timeline/logs → `vso.build`; queue builds →
-`vso.build_execute`; `connectionData` → `vso.profile`.
-
-**Invalid/expired PAT `[VERIFIED]`**: no 401. You get HTTP 302 to
-`https://{tenant}.vssps.visualstudio.com/_signin?...`, or HTTP 203 with an HTML login
-page when following redirects. Detect by `Content-Type` or a first non-whitespace byte
-of `<`.
-
-**Valid PAT, missing scope `[VERIFIED]`**: a clean **HTTP 401** with an empty body.
-Observed on `vssps.dev.azure.com/_apis/identities` and `/_apis/graph/users` with a
-Code+Build-scoped PAT. Microsoft's docs describe a `403` with `TF400813` instead — that
-is not what this organisation returns. Treat `401` as "token fine, scope missing" and
-name the scope rather than telling the operator to regenerate the token.
 
 ## Paging and limits
 
-`$top`/`$skip` sufficed on every endpoint tested. Larger result sets may return an
-`x-ms-continuationtoken` header — not observed here, do not assume its absence
-generalises. Responses carry `X-RateLimit-Cost`; no throttling was hit.
+`$top`/`$skip` sufficed on every endpoint tested. Larger result sets may return an `x-ms-continuationtoken` header — not observed; don't assume its absence generalises. Responses carry `X-RateLimit-Cost`; no throttling was hit.
