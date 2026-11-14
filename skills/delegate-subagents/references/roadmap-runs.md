@@ -18,7 +18,7 @@ points that stop for the user, and parallel waves.
 ## Plan Completion → Next Plan
 
 **Auto-chain through an approved roadmap.** When the ROADMAP is approved, running
-its plans is within established scope — after Implement completes + Review passes,
+its plans is within established scope — after Implement completes + Review passes (+ QA passes, when the app runs),
 proceed directly to the next `*-PLAN.md` without waiting for a fresh go-ahead.
 Keep a brief progress note per plan (the "Next: ..." line) and roll on.
 
@@ -30,6 +30,8 @@ followed without your input, i.e. a reason in `exit-handling.md` the orchestrato
 - Review FAIL where the spec/plan is wrong (not a trivial fix)
 - `auth-required` with no usable creds
 - Debug-loop cap reached
+- Any Delivery in-name or gated action (needs the user's approval of exact text)
+- QA `AUTH-REQUIRED`, or QA `FAIL` after one Debug → Implement retry
 
 Everything else — the successful, plan-following path — rolls forward. Report the
 full run to the user when the roadmap completes or a hard stop is hit.

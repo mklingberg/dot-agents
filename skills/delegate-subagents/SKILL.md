@@ -6,7 +6,7 @@ description: "Delegate to subagents: role choice, fire-and-forget background spa
 # Subagent Delegation
 
 Roles are referenced by name — `Explore`, `Research`, `Debug`, `Review`,
-`Implement`, and the built-in `general-purpose`. Your harness's own tool
+`Implement`, `QA`, `Delivery`, and the built-in `general-purpose`. Your harness's own tool
 descriptions say how to spawn them; this skill says which one to spawn and what to
 do with what comes back.
 
@@ -14,7 +14,7 @@ do with what comes back.
 
 | Read this | When |
 |---|---|
-| `references/exit-handling.md` | An Implement EXIT REPORT or Review FAIL arrived, you are aborting a running Implement, or you are re-dispatching a stopped plan |
+| `references/exit-handling.md` | An Implement EXIT REPORT, Review FAIL, QA verdict or Delivery REFUSED arrived, you are aborting a running Implement, or you are re-dispatching a stopped plan |
 | `references/roadmap-runs.md` | Running an approved ROADMAP: plan-to-plan auto-chain, hard stops, parallel waves |
 
 ## Where harnesses differ
@@ -86,9 +86,11 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
 
 ## Delegation Policy
 
-- **Research** — any web search / online docs, **and** any lookup in the
-  company's own knowledge base (Confluence wiki, Jira history). Use the Research
-  role, not raw web or Atlassian tools inline. Domain and business-process
+- **Research** — any web search / online docs, **and** any read in the
+  company's own systems (Confluence wiki, Jira, Azure DevOps, LaunchDarkly).
+  Read-only. Use the Research role, not raw web or Atlassian tools inline.
+  Integration how-to lives only in the agents: main has no skill for the
+  LD/Jira/AzDO/Confluence/Bruno APIs and must delegate. Domain and business-process
   questions that the code can't answer go here, not to Explore.
 - **Explore** — any codebase search with 2+ steps or unknown location. A single
   targeted lookup in a known file stays inline.
@@ -119,6 +121,18 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
   plus the Completion Report. **Skip** only when all hold: ≤2 auto tasks, no
   file changed outside those named in the spec, and no `<test>`/seam in the
   plan or spec. Surface to user only on FAIL; warnings → note inline and
-  carry on.
+  carry on. PASS and the app runs locally → **QA** next.
+- **QA** — runtime verification (UI in the browser, API calls, LD dev-env
+  toggles) and ad-hoc test data. Pass the spec/acceptance criteria, how to run
+  or reach the app, and the baseline (what worked before). Verdicts: PASS, FAIL,
+  SKIPPED, AUTH-REQUIRED (routing in `references/exit-handling.md`).
+- **Delivery** — gated publishing and writes in AzDO/Jira/LD: open PR, PR
+  replies, stories/subtasks, every Jira transition, flag create/rollout. Main
+  drafts the text (`git-workflow`, `walley-tickets`), the user approves the exact
+  text, main pushes, then spawn Delivery. Pass the exact text plus one approval
+  line per action+target, e.g. `user approved: open PR feature/x → main`,
+  `user approved: transition MS-1234 → In Progress`. Delivery is default-deny,
+  trusts approval only from the spawn prompt, and echoes what it posted. Only
+  flag create and build re-queue are ungated (name the action in the prompt).
 - **Debug** — on Implement exits `verification-failed`, `stuck`, or `blocker`.
   Pick a fix, re-invoke Implement.
