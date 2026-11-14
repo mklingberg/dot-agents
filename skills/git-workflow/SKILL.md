@@ -1,7 +1,21 @@
 ---
 name: git-workflow
-description: "Branch, PR and review-reply workflow. Triggers: 'create a branch', 'start working on MS-1234', 'open a PR', 'write the PR', 'PR comments', 'reply to review'."
+description: "Branch, PR and review-reply workflow. Triggers: 'create a branch', 'start working on <ticket>', 'open a PR', 'write the PR', 'PR comments', 'reply to review'."
 ---
+
+<config>
+Site-specific. Fork the skill, edit this block, leave the rest alone. Workflows read their values from here.
+
+| Setting | Value |
+|---|---|
+| Tracker | Jira; ticket keys look like `MS-1234` |
+| Ticket in branch/title | Key without the dash: `MS1234` |
+| Issue type → branch prefix | Story → `feature`, Task → `task`, Bug → `bug` |
+| Base branch | `main` |
+| Hosting platform | `azdo` (row in `workflows/open-pr.md` § Platform rendering) |
+| Platform limits | Reviewers can't be added (the PAT lacks Identity scope) — Delivery reports it; the user adds them in the web UI |
+| Feature-flag service | LaunchDarkly |
+</config>
 
 <routing>
 Route on what the user asked for — do not ask a menu question.

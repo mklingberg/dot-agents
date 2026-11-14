@@ -1,7 +1,7 @@
 # Workflow — Create a feature branch
 
 <objective>
-Create a correctly named git feature branch for a Jira ticket and switch to it.
+Create a correctly named git feature branch for a ticket and switch to it. Tracker, key format, prefixes and base branch come from `<config>` in `SKILL.md`.
 </objective>
 
 <naming_convention>
@@ -9,24 +9,21 @@ Create a correctly named git feature branch for a Jira ticket and switch to it.
 {type}/{TicketNo}_{short-description-in-kebab-case}
 ```
 
-| Jira issue type | Prefix    | Example                              |
-|----------------|-----------|--------------------------------------|
-| Story          | `feature` | `feature/MS6375_account-cancellation`|
-| Task           | `task`    | `task/MS6408_update-npm-packages`    |
-| Bug            | `bug`     | `bug/MS6421_fix-issue-signing`       |
+- `{type}` = the config's prefix for the ticket's issue type
+- `{TicketNo}` = the config's branch form of the key (e.g. `MS6421` for `MS-6421`)
+- Example: `feature/MS6375_account-cancellation`
 
 Rules:
-- Ticket number has **no dash**: `MS6421` not `MS-6421`
 - Description is lowercase kebab-case, concise (2–5 words)
 - Separator between ticket and description is `_` (underscore)
 </naming_convention>
 
 <process>
 1. If branch type, ticket number, or description are not clear from context, ask the user before proceeding.
-2. Confirm the branch is being created from `main` (or ask if a different base is intended).
-3. Run:
+2. Confirm the branch is being created from the config's base branch (or ask if a different base is intended).
+3. Run, with `{base}` = that branch:
 ```bash
-git switch main && git pull
+git switch {base} && git pull
 git switch -c {type}/{TicketNo}_{short-description}
 ```
 4. Report the created branch name.
