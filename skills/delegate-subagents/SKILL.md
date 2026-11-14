@@ -10,6 +10,15 @@ Roles are referenced by name — `Explore`, `Research`, `Debug`, `Review`,
 descriptions say how to spawn them; this skill says which one to spawn and what to
 do with what comes back.
 
+## Config
+
+Site-specific. Fork the skill, edit this block, leave the rest alone.
+
+| Setting | Value |
+|---|---|
+| Company systems | Confluence (wiki), Jira (tracker), Azure DevOps (code hosting, builds), LaunchDarkly (flags), Bruno (API collections) |
+| Drafting skills | `git-workflow` (PRs, review replies), `walley-tickets` (stories, subtasks) |
+
 ## Read on demand
 
 | Read this | When |
@@ -87,10 +96,9 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
 ## Delegation Policy
 
 - **Research** — any web search / online docs, **and** any read in the
-  company's own systems (Confluence wiki, Jira, Azure DevOps, LaunchDarkly).
-  Read-only. Use the Research role, not raw web or Atlassian tools inline.
-  Integration how-to lives only in the agents: main has no skill for the
-  LD/Jira/AzDO/Confluence/Bruno APIs and must delegate. Domain and business-process
+  company systems listed in Config. Read-only. Use the Research role, not raw
+  web or vendor tools inline. Integration how-to lives only in the agents: main
+  has no skill for those systems' APIs and must delegate. Domain and business-process
   questions that the code can't answer go here, not to Explore.
 - **Explore** — any codebase search with 2+ steps or unknown location. A single
   targeted lookup in a known file stays inline.
@@ -122,16 +130,16 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
   file changed outside those named in the spec, and no `<test>`/seam in the
   plan or spec. Surface to user only on FAIL; warnings → note inline and
   carry on. PASS and the app runs locally → **QA** next.
-- **QA** — runtime verification (UI in the browser, API calls, LD dev-env
+- **QA** — runtime verification (UI in the browser, API calls, flag dev-env
   toggles) and ad-hoc test data. Pass the spec/acceptance criteria, how to run
   or reach the app, and the baseline (what worked before). Verdicts: PASS, FAIL,
   SKIPPED, AUTH-REQUIRED (routing in `references/exit-handling.md`).
-- **Delivery** — gated publishing and writes in AzDO/Jira/LD: open PR, PR
-  replies, stories/subtasks, every Jira transition, flag create/rollout. Main
-  drafts the text (`git-workflow`, `walley-tickets`), the user approves the exact
+- **Delivery** — gated publishing and writes in the company systems: open PR, PR
+  replies, stories/subtasks, every ticket transition, flag create/rollout. Main
+  drafts the text (drafting skills in Config), the user approves the exact
   text, main pushes, then spawn Delivery. Pass the exact text plus one approval
   line per action+target, e.g. `user approved: open PR feature/x → main`,
-  `user approved: transition MS-1234 → In Progress`. Delivery is default-deny,
+  `user approved: transition <ticket key> → In Progress`. Delivery is default-deny,
   trusts approval only from the spawn prompt, and echoes what it posted. Only
   flag create and build re-queue are ungated (name the action in the prompt).
 - **Debug** — on Implement exits `verification-failed`, `stuck`, or `blocker`.
