@@ -132,7 +132,7 @@ Here's the proposed breakdown for Phase [X]:
 ### Tasks (single plan: {phase}-01-PLAN.md)
 1. [Task name] - [brief description] [type: auto/checkpoint]
    seam: [interface] → [asserted behaviour] ([reason, if close call])
-   fails on: [failure cases given their own slice]
+   fails on: [failure-case slices] (omit for non-behavioural tasks)
    assumes: [decision not settled in the conversation] (omit if none)
 2. [Task name] - [brief description] [type: auto/checkpoint]
 [3. [Task name] - [brief description] [type: auto/checkpoint]] (optional 3rd task if small)
@@ -270,6 +270,7 @@ Phase planning is complete when:
 - [ ] Each plan has 2-3 tasks (scoped to ~50% context)
 - [ ] Each task has: Type, Files (if auto), Action, Verify, Done
 - [ ] Every behaviour task has a `<test>` whose seam was shown in the breakdown, plus slices for its failure cases
+- [ ] Test project shown to run, or its fallback recorded
 - [ ] Checkpoints identified and properly structured
 - [ ] Tasks are specific enough for Claude to execute
 - [ ] If multiple plans: logical split by subsystem/dependency/complexity

@@ -12,12 +12,12 @@ Do NOT interview the user — context is already established.
 <rules>
 - **2-3 tasks max per PLAN.md.** Split by subsystem or dependency order if more.
 - **Task types:** `auto` = Claude can do it via CLI/API/tool. `checkpoint:human-verify` = Claude did it, human confirms visually. `checkpoint:decision` = human must choose before proceeding.
-- **Testable behaviour → vertical slice.** For a task that builds or fixes behaviour, add one `<test>` per slice: the **seam** (public interface of the unit where the behaviour is observed), the assertion, and the command that runs it. One slice = one behaviour that the slice's implementation makes true: inputs sharing one rule may share a slice (a Theory over null/""/blank), separate rules get separate slices. `<test>` is **unit tests only** — the command filters to that test and runs in seconds; the tdd skill's integration-test branch doesn't apply here. `<verify>` runs that command. Implement owns the red → green loop; `<action>` describes the implementation only.
-- **Failure cases.** For each behaviour, ask what breaks it, and give each case that applies its own slice: limits (empty, at the cap, one past it), cancellation and timeouts, flag off and on, missing/null/duplicate input, re-runs, ordering. Defects that escaped earlier plans were these cases, rarely the happy path. Unsure whether a case applies → `assumes:`.
+- **Testable behaviour → vertical slice.** For a task that builds or fixes behaviour, add one `<test>` per slice: the **seam** (public interface of the unit where the behaviour is observed), the assertion, and the command that runs it. One slice = one behaviour that the slice's implementation makes true: inputs sharing one rule may share a slice (a Theory over null/""/blank), separate rules get separate slices. `<test>` is **unit tests only** — the command filters to that test and runs in seconds. `<verify>` runs that command. Implement owns the test loop; `<action>` describes the implementation only.
+- **Failure cases.** For each behaviour, ask what breaks it: limits, cancellation and timeouts, flag off/on, missing/null/duplicate input, re-runs, ordering. A case the task's code can reach gets a slice; cases sharing one rule share it (empty, at cap, one past = one Theory). A case that already works is a guard. List a doubtful case under `assumes:` only if it changes the design.
 - **Coverage.** Every behaviour named in `<action>` or `<done>` has its own `<test>` or a `<verify>` check. A behaviour with neither belongs in a slice or out of the plan.
-- **Guards.** Behaviour that already works and the task must not break (typical in bug fixes: the neighbouring cases) gets `<test seam="…" guard="true">`: green from the start, no red run. Mark a guard only on evidence you read; unsure → leave it unmarked. Implement decides on the first run; a wrong label costs a Deviations note, not a stop.
+- **Guards.** Behaviour that already works and the task must not break (typical in bug fixes: the neighbouring cases) gets `<test seam="…" guard="true">`: green from the start. Mark a guard only on evidence you read; unsure → leave it unmarked. Implement decides on the first run; a wrong label costs a Deviations note, not a stop.
 - **Seams are your call.** Derive each seam from what the conversation agreed: the unit's public boundary the behaviour crosses (handler, validator, domain service, exported function), preferring where the repo's existing unit tests already sit. Behaviour observable only end-to-end (HTTP, DB, UI) gets no `<test>`: put that check in `<verify>`/`<verification>`. Show it in the breakdown (step 4) with a one-line reason when the choice is close — showing is the agreement. Behaviour itself still unclear → the user and you aren't aligned yet: say so and send it back to grilling instead of writing the task.
-- **Runnable tests.** Run each `<test>` command's project once while planning (a build or an empty filter is enough). It can't run here (e.g. net48 tests on arm64) → record that in `<decisions>` and name the fallback check in `<verify>`: CI run, sibling project, build only.
+- **Runnable tests.** Run the test project's existing tests once while planning; a build doesn't prove they run. They can't run here (e.g. net48 on arm64) → record that in `<decisions>` and name the fallback in `<verify>`: CI run, sibling project, build only.
 - **Non-behavioural tasks** (config, docs, renames, infra) carry no `<test>`. Regenerated artefacts (snapshots, generated code) belong to the task whose change causes them, so every commit leaves the suite green.
 - **Assumptions are visible.** Every decision the conversation didn't settle (a signature, where parsing lives, an edge-case rule) goes on an `assumes:` line in the breakdown (step 4) and in the plan's `<decisions>`, so the user can veto it before Implement builds on it.
 - **No asking about path** — determine it and proceed.
@@ -48,7 +48,7 @@ Do NOT interview the user — context is already established.
    ### {phase}-01-PLAN.md — [Subsystem]
    1. [Task name] [auto/checkpoint]
       seam: [interface] → [asserted behaviour] ([reason, if close call])
-      fails on: [failure cases given their own slice]
+      fails on: [failure-case slices] (omit for non-behavioural tasks)
       assumes: [decision not settled in the conversation] (omit if none)
    2. [Task name] [auto/checkpoint]
 
@@ -58,7 +58,7 @@ Do NOT interview the user — context is already established.
    Does this look right?
    ```
 
-5. **Bind conventions.** Implement can't see `AGENTS.md`/`CLAUDE.md`; the plan's `<context>` is its only channel. Follow `<project_conventions>` in `~/.agents/skills/create-plans/SKILL.md`: embed the project and global skills each plan touches, and inline the `AGENTS.md` rules that govern its tasks — project rules only; instructions addressed to you as planner (e.g. "don't commit") don't belong in the plan. Any task with a `<test>` → embed `@~/.agents/skills/tdd/SKILL.md`.
+5. **Bind conventions.** Implement can't see `AGENTS.md`/`CLAUDE.md`; the plan's `<context>` is its only channel. Follow `<project_conventions>` in `~/.agents/skills/create-plans/SKILL.md`: embed the project and global skills each plan touches, and inline the `AGENTS.md` rules that govern its tasks — project rules only; instructions addressed to you as planner (e.g. "don't commit") don't belong in the plan.
 
 6. **Write PLAN.md file(s)** using the template below.
 
@@ -103,8 +103,6 @@ Output: [Artifacts created]
 [Conventions this plan touches (step 5):]
 @.agents/skills/<relevant-skill>/SKILL.md
 @~/.agents/skills/<relevant-global-skill>/SKILL.md
-[If any task has a <test>:]
-@~/.agents/skills/tdd/SKILL.md
 
 [If standalone — replace above with:]
 <inline_context>
