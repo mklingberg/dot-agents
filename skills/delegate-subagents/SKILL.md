@@ -99,8 +99,9 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
     spec in the invocation: objective, the exact files/area, acceptance/verify
     criteria, and any constraints. Use for ordinary changes that don't warrant a
     full plan. Behaviour change → add a unit-test seam per slice (interface,
-    assertion, test command), same as a PLAN `<test>`; Implement runs it
-    red → green.
+    assertion, test command), same as a PLAN `<test>`, plus slices for the
+    failure cases that apply (limits, cancellation, flag off/on, missing or
+    duplicate input); Implement proves each one can fail.
   - **Debug → Implement fix** — the spec's seam is the unit regression test
     from Debug's chosen fix option; neighbouring cases it lists that already
     work go in as guard seams. Pass Debug's feedback-loop command (any
