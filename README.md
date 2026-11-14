@@ -142,7 +142,7 @@ Once direction is clear, this turns it into project-management artifacts.
 A few skills encode concrete patterns so the agent does not reinvent them badly.
 
 - **`create-tests-autofixture`** — opinionated xUnit + AutoFixture + FakeItEasy test conventions
-- **`launchdarkly`** — feature flags in the Teamy C# stack, plus the LD REST API
+- **`walley-feature-flags`** — Walley feature-flag conventions (add, use, test, remove); LaunchDarkly REST details live in `agents/_systems/launchdarkly/`
 - **`walley-bruno`** — run Bruno/Edge requests locally: test customers, purchases, notify flows
 - **`azure-devops`** — Azure DevOps over REST+PAT: open PRs, answer PR comment threads, diagnose failing builds. Environment-specific values live in one `<config>` block; the rest is portable
 - **`create-agent-skills`** *(command)* — how to write better skills instead of cargo-culting prompt files
