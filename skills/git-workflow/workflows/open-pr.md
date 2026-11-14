@@ -15,16 +15,16 @@ git remote show origin | grep "HEAD branch"      # target, if unclear
 
 ## Step 2 — Review gate
 
-Ask: "Has this branch already been reviewed?"
+**Default: run `code-review` on the whole branch** — merge-base with the target → `HEAD`, focused on blocking issues. Reviews of individual steps (per-plan Review, Implement verify) don't count: they never see the branch as a whole.
 
-**If no or unsure** → load `code-review` now, scoped to all changed files vs. the target branch, focused on blocking issues.
+An earlier `code-review` run counts only if it covered the current `HEAD` SHA. Any commit since → review again.
+
+Skip only when the user says so for this PR (e.g. a trivial dependency bump). Then write `Not code-reviewed: <user's reason>` above the Summary.
 
 - Blocking issues found → present them, ask "fix first, or proceed anyway?"
   - fix first → stop
   - proceed anyway → record them in the PR body under `⚠️ Known issues`
 - No blocking issues → continue
-
-**If yes** → ask whether anything blocking was found, same gate.
 
 ## Step 3 — Draft title and body
 
