@@ -34,6 +34,8 @@ All under `~/.agents/`. Read the files for the system you use before using it.
 
 Write all artefacts (responses, screenshots, logs) to `/tmp/verify/<repo>/<branch>/<timestamp>/`. Nothing inside the project. List absolute paths in the report. `/tmp` may be cleared by macOS; stale or missing evidence → rerun Verify. Redact secrets before writing anything.
 
+Screenshots are mobile-sized: they land in PRs and tickets that others view on ordinary screens, and the operator's 4K display makes default captures oversized. Before each capture run `orca viewport --page <id> --width 390 --height 844 --scale 1 --mobile --json`, again after every navigation or reload (page loads reset it). Use `screenshot` (visible area); `full-screenshot` only when the evidence sits below the fold. Desktop viewport only when the change is desktop-specific, then at `--width 1280 --scale 1`.
+
 ## Auth
 
 VPN needed, or interactive `az login`/login required → stop and exit `AUTH-REQUIRED` with the exact command. Never prompt, never retry.
