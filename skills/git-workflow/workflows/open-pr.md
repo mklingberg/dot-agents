@@ -52,7 +52,7 @@ Example: `feature/MS6375_account-cancellation` → `Account cancellation [MS6375
 
 | Platform | Rendering limits | Notes |
 |---|---|---|
-| azdo | No Mermaid (renders as a raw code block) — use pseudocode, call tree, file tree or `diff`. Description ≤ 4000 characters; one visual, not a gallery. | Screenshots as attachments (via Publish) |
+| azdo | No Mermaid (renders as a raw code block) — use pseudocode, call tree, file tree or `diff`. Description ≤ 4000 characters; one visual, not a gallery. | Screenshots as attachments (via Publish), laid out in a table: label header row, ≤2 images per row, each `![alt](file.png =260x)`. Place the table as its own block, outside list items (inline images sit on the text baseline). |
 | github | Mermaid renders | No `_systems/github` yet |
 
 ## Step 4 — Approve
