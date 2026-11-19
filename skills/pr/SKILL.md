@@ -163,6 +163,13 @@ Screenshots are S-tier - when the environment is set up for it and the change is
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
+Reviewers only see the PR. Distil local artefacts into the body; never cite local paths:
+- counts → before/after table, with environment and how counted
+- logs → 3–10 trimmed lines that prove the point, in a code block
+- responses → `diff` of the relevant fields, or "identical" plus the fields compared
+- screenshots → attach to the PR
+Redact tokens and real customer data. State what wasn't covered.
+
 ### Merge Danger
 
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
