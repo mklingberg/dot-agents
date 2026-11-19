@@ -34,7 +34,13 @@ Example: `feature/MS6375_account-cancellation` → `Account cancellation [MS6375
 **Body** — load `pr` and write the body with its template (Summary, Evidence, Merge Danger), then apply these rules on top:
 
 - **One line of why** above the Summary visual — the problem this solves, in reviewer terms. The work item has the detail.
-- **Evidence you observed, nothing else.** Take it from Verify's report: before/after with absolute file paths under `/tmp/verify/...`. Verify not run → `Not verified: <what would verify it>`.
+- **Evidence you observed, nothing else**, from Verify's report. Reviewers only see the PR: distil artefacts into the body, never cite local paths (Publish refuses them).
+  - counts → before/after table, with environment and how counted
+  - logs → 3–10 trimmed lines that prove the point, in a code block
+  - responses → `diff` of the relevant fields, or "identical" plus the fields compared
+  - screenshots → attachments (table below)
+
+  Redact tokens and real customer data. State what wasn't covered. Verify not run → `Not verified: <what would verify it>`.
 - **Blast radius names who and how many** — consumers, customers, money, data — not a single word.
 - **One-way doors by default:** DB schema migrations, removing a feature flag (service per `SKILL.md` `<config>`) or its fallback path, breaking a public API or message contract, and anything that leaves the building — customer emails, notifications, invoices, payments. Rolling back the commit doesn't unsend them.
 - **Domain language**: load `domain-knowledge`; there is no `GLOSSARY.md`.
