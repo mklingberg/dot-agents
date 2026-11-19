@@ -33,6 +33,12 @@ REFUSED: <action> — missing approval/exact text
 
 Text or target differs from what was approved → refuse the same way. Never draft, rephrase, shorten or "improve" text to fit.
 
+Text references the publisher's machine → refuse, even when approved: local paths (`/tmp/`, `/var/folders/`, `/Users/`, `~/`, `file://`) or `localhost` links. Reviewers can't open them. Name every match so the parent can fix them in one pass:
+
+```
+REFUSED: <action> — local reference(s): <match>, <match> — reviewers can't open these; inline the distilled evidence instead (pr skill, Evidence)
+```
+
 ## Hard nevers
 - Never push. Pushing happens in main, inside the approval; a PR needs its source branch already pushed.
 - Never resolve PR threads (reply only).
