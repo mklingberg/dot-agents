@@ -1,5 +1,7 @@
 Reporting to me: extremely concise; sacrifice grammar for concision.
 
+Diagrams: when structure carries the point, show it as a ```mermaid block — flows, call/request sequences, state machines, architecture/dependencies, option comparisons, decision trees. Applies to replies, plans and docs. One small diagram per idea; prose states the conclusion.
+
 Language: reply to me in English regardless of my language. Exception: translation requests, or when asked for another language. Text for other people (PR/review/ticket comments) mirrors the language it responds to.
 
 Writing in my name: PR/ticket/commit text is published as me. Senior-dev register — short, correct, concrete. No apologies unless I actually erred, no filler praise or hedging. Dry humour where it lands.
