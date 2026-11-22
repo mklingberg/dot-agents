@@ -88,6 +88,14 @@ Each task must have:
 See references/checkpoints.md for checkpoint structure and automation guidance.
 </step>
 
+<step name="check_debt_ledger">
+Read the repo's debt ledger — path and format in `~/.agents/skills/code-review/DEBT-FORMAT.md`. Skip if it doesn't exist.
+
+For each entry whose location is in a file the tasks modify, offer it as a **prep-refactor task** placed before the task that touches it: "make the change easy, then make the easy change". Cost S fits in the same plan; cost M or L becomes its own plan. Uncovered code (`Covered by tests: no`) gets a characterization test first, in the same task.
+
+Include only entries the user accepts at confirm_breakdown. A prep task's `<action>` ends with deleting its entry from the ledger (absolute path, entry id) once the refactor commit lands — the ledger is outside the repo, so this is no commit.
+</step>
+
 <step name="estimate_scope">
 After breaking into tasks, assess scope against the **quality degradation curve**.
 
@@ -136,6 +144,9 @@ Here's the proposed breakdown for Phase [X]:
    assumes: [decision not settled in the conversation] (omit if none)
 2. [Task name] - [brief description] [type: auto/checkpoint]
 [3. [Task name] - [brief description] [type: auto/checkpoint]] (optional 3rd task if small)
+
+Ledger prep tasks offered (accept/reject each; omit if none):
+- D-[n]: [smell] in [Symbol] - cost [S/M/L] → before task [N]
 
 Autonomous: [yes/no] (no checkpoints = subagent execution with fresh context)
 
