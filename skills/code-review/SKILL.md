@@ -10,7 +10,7 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
 
-A third parallel pass, **Surroundings**, is not an axis: it looks at the code around the diff and proposes Boy Scout refactors and entries for the repo's debt ledger ([DEBT-FORMAT.md](DEBT-FORMAT.md)). It never produces findings against the change.
+A **Surroundings** pass rides along in the Standards sub-agent but is not an axis: after reviewing the diff, it looks at the code around it and proposes Boy Scout refactors and entries for the repo's debt ledger ([DEBT-FORMAT.md](DEBT-FORMAT.md)). It never produces findings against the change.
 
 ## Process
 
@@ -63,15 +63,18 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Duplicated Arrange** (not Fowler) — the same setup statement in 2+ test methods of one class, or a test arranging what the class's shared setup already provides. → move it into the class's happy-path setup (data attribute, customization, fixture); each test keeps only what makes it its case.
 - **Rule Workaround** (not Fowler) — a source comment that names an architecture or rule test class (e.g. `*RuleTests`), or explains that the code exists because of a rule; often a class added only to get past a check. → report it as a probable workaround; the fix is to change the design or propose an ADR, not to route around the rule.
 
-### 4. Spawn the sub-agents in parallel
+### 4. Spawn both sub-agents in parallel
 
-Send a single message with three `Agent` tool calls. Use the `general-purpose` subagent for all of them.
+Send a single message with two `Agent` tool calls. Use the `general-purpose` subagent for both.
 
 **Standards sub-agent prompt** — include:
 
 - The full diff command and commit list.
 - The **paths** of the standards sources you selected in step 3 — the general-purpose sub-agent inherits the parent's `AGENTS.md` and skills index, so it can open them by path. Paste the **smell baseline** in full, since it lives in this skill's body, which the sub-agent does not inherit.
-- The brief: "Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls — documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The path of [DEBT-FORMAT.md](DEBT-FORMAT.md) and the repo's ledger path (resolved per that file); say whether the ledger exists.
+- The brief, in two parts, Part A finished before Part B starts:
+  - "**Part A — Findings.** Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls — documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+  - "**Part B — Surroundings.** Only after Part A is complete. Scan the files the diff touches — outside the changed hunks — and their direct callers and callees. Never scan wider. Nothing here is a finding against the change. Report at most 3 new smells, strongest evidence first, each with quoted code. Triage each one: **Boy Scout** if it sits in a file the diff touches, the fix is cost S and behaviour-preserving, and tests the change already runs cover it — name those tests; otherwise **Ledger**, formatted as a DEBT-FORMAT.md entry. Then read the existing ledger: list entries whose location you scanned and still see (bump `Seen`), and entries whose smell or symbol is gone (prune). Under 150 words plus the entries."
 
 **Spec sub-agent prompt** — include:
 
@@ -81,24 +84,17 @@ Send a single message with three `Agent` tool calls. Use the `general-purpose` s
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
-**Surroundings sub-agent prompt** — include:
-
-- The diff command and commit list.
-- The **smell baseline** in full and the standards source paths, as for Standards.
-- The path of [DEBT-FORMAT.md](DEBT-FORMAT.md) and the repo's ledger path (resolved per that file); say whether the ledger exists.
-- The brief: "Scan the files the diff touches — outside the changed hunks — and their direct callers and callees. Never scan wider. Report at most 3 new smells, strongest evidence first, each with quoted code. Triage each one: **Boy Scout** if it sits in a file the diff touches, the fix is cost S and behaviour-preserving, and tests the change already runs cover it — name those tests; otherwise **Ledger**, formatted as a DEBT-FORMAT.md entry. Smells in the changed hunks belong to Standards: skip them. Then read the existing ledger: list entries whose location you scanned and still see (bump `Seen`), and entries whose smell or symbol is gone (prune). Under 400 words."
-
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
+Present Standards Part A and the Spec report under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
 
-After the summary, present the Surroundings report under `## Surroundings`, in four groups: Boy Scout suggestions, proposed ledger entries, `Seen` bumps (flag any reaching 3 as Jira candidates), prune candidates. Omit empty groups.
+After the summary, present Standards Part B under `## Surroundings`, in four groups: Boy Scout suggestions, proposed ledger entries, `Seen` bumps (flag any reaching 3 as Jira candidates), prune candidates. Omit empty groups.
 
 ### 6. Apply what the user approves
 
-Skip if Surroundings reported nothing. Otherwise ask, via the ask-user tool with multi-select, which items to apply. Nothing is applied unasked.
+Skip if Part B reported nothing. Otherwise ask, via the ask-user tool with multi-select, which items to apply. Nothing is applied unasked.
 
 - **Boy Scout** — hand each approved item to the `Implement` agent in Spec Mode (see `delegate-subagents`): one refactor commit per item (message per the project's rules), behaviour unchanged, the named tests green. Never rewrite existing commits to place it before the feature.
 - **Ledger** — write approved new entries, bumps and prunes to the ledger yourself, per DEBT-FORMAT.md. The ledger lives outside the repo: no commit.
