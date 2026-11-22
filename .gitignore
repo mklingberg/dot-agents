@@ -28,3 +28,6 @@ tmp/
 
 # Planning scratch (planning skill)
 .planning/
+
+# Debt ledgers (code-review skill) — quote employer code, never push
+debt/
