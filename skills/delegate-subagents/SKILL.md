@@ -52,6 +52,7 @@ to the **orchestrator** first (resolve via Debug / re-dispatch, see
 `references/roadmap-runs.md`.
 
 **Spawning is fire-and-forget.** The turn ends on the spawn: one line to the user
+(at a plan boundary, plus the progress tree, see `references/roadmap-runs.md`)
 — what you dispatched, what you'll do with the result. That is a complete turn.
 The completion signal arrives on its own; read the EXIT / Completion Report then
 and route per the tables in `references/exit-handling.md`.

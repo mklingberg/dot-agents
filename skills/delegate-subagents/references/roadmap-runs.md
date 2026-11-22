@@ -20,7 +20,7 @@ points that stop for the user, and parallel waves.
 **Auto-chain through an approved roadmap.** When the ROADMAP is approved, running
 its plans is within established scope — after Implement completes + Review passes (+ Verify passes, when the app runs),
 proceed directly to the next `*-PLAN.md` without waiting for a fresh go-ahead.
-Keep a brief progress note per plan (the "Next: ..." line) and roll on.
+Post the progress tree and roll on.
 
 **Stop and ask the user only at hard stops** — the points where the plan can't be
 followed without your input, i.e. a reason in `exit-handling.md` the orchestrator can't resolve itself:
@@ -35,6 +35,24 @@ followed without your input, i.e. a reason in `exit-handling.md` the orchestrato
 
 Everything else — the successful, plan-following path — rolls forward. Report the
 full run to the user when the roadmap completes or a hard stop is hit.
+
+## Progress tree
+
+Post at each plan boundary (Review/Verify passed, before the next spawn), at every
+hard stop, and when the run ends. Rebuild it each time from `.planning/` with the
+planning skill's progress rule. Fenced code block, this shape:
+
+```
+● Plan  <repo> · <done>/<total> plans
+├─ ✓ 01 <phase> · 1/1
+├─ ◐ 02 <phase> · 10/11
+│    └ ✓ 10 done
+│    ○ 02-11 <objective, first line>
+└─ ○ 03 <phase> · 0/3
+```
+
+✓ done · ◐ current phase or plan in flight · ○ pending. Fold the current phase's
+done plans into one count line and list its open plans. Other phases get one line each.
 
 ## Parallelism
 
