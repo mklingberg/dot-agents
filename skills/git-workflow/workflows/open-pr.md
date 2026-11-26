@@ -83,7 +83,7 @@ Handle edits inline. Do not proceed on silence.
 
 ## Step 5 — Push and dispatch
 
-On approval, main pushes the branch (`git push -u origin <source>`), then dispatches Publish with `user approved: open PR <source> → <target>` (repo too if ambiguous), the exact title, body and target, and the evidence file paths. The approval line itself must name action and target: Publish refuses a bare `user approved: open PR` even when the branches appear elsewhere in the prompt. Publish creates the PR verbatim and never pushes.
+On approval, main pushes the branch (`git push -u origin <source>`), then dispatches Publish with the handoff block (`delegate-subagents` → `references/publish-handoff.md`): `user approved: open PR <source> → <target>` (repo too if ambiguous), the exact title and body inline, screenshots under `Files`. Publish creates the PR verbatim and never pushes.
 
 Apply the config's platform limits; say plainly what Publish couldn't do so the user can finish it in the web UI.
 

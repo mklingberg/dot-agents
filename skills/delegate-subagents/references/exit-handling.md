@@ -49,7 +49,7 @@ types: `auto`, `checkpoint:human-verify`, `checkpoint:decision`,
 | Verify `FAIL` | Like Review FAIL: Debug with Verify's output → Implement. After one retry still FAIL → user |
 | Verify `SKIPPED` | Report the reason to the user; never claim verified |
 | Verify `AUTH-REQUIRED` | Hard stop: ask the user to log in / connect VPN |
-| Publish `REFUSED: <action> — missing approval/exact text` | Obtain the user's approval of that action+target and exact text, or fix the prompt, then re-spawn. Never fabricate approval |
+| Publish `REFUSED: <action> — missing approval/exact text` | Obtain the user's approval of that action+target and exact text, or fix the prompt per `references/publish-handoff.md`, then re-spawn. Never fabricate approval |
 | Publish API failure (Limitations) | Report to the user |
 
 ## Aborting a Running Implement

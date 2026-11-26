@@ -25,6 +25,7 @@ Site-specific. Fork the skill, edit this block, leave the rest alone.
 |---|---|
 | `references/exit-handling.md` | An Implement EXIT REPORT, Review FAIL, Verify verdict or Publish REFUSED arrived, you are aborting a running Implement, or you are re-dispatching a stopped plan |
 | `references/roadmap-runs.md` | Running an approved ROADMAP: plan-to-plan auto-chain, hard stops, parallel waves |
+| `references/publish-handoff.md` | Before every Publish spawn: approval lines, text block, attachments |
 
 ## Where harnesses differ
 
@@ -138,9 +139,9 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
 - **Publish** — gated publishing and writes in the company systems: open PR, PR
   replies, stories/subtasks, every ticket transition, flag create/rollout. Main
   drafts the text (drafting skills in Config), the user approves the exact
-  text, main pushes, then spawn Publish. Pass the exact text plus one approval
-  line per action+target, e.g. `user approved: open PR feature/x → main`,
-  `user approved: transition <ticket key> → In Progress`. Publish is default-deny,
+  text, main pushes, then spawn Publish with the handoff block in
+  `references/publish-handoff.md` (one approval line per action+target, exact
+  text inline). Publish is default-deny,
   trusts approval only from the spawn prompt, and echoes what it posted. Only
   flag create and build re-queue are ungated (name the action in the prompt).
 - **Debug** — on Implement exits `verification-failed`, `stuck`, or `blocker`.

@@ -9,7 +9,7 @@ System-agnostic ticket-writing guidelines. Main drafts with this skill; it never
 1. **Read first (Research).** Existing issues, a parent story, sprint contents → spawn Research with `agents/_systems/jira/read.md`; it returns key, summary, status and verbatim description.
 2. **Draft** the full text (story + subtasks) in Markdown per `<story>` and `<subtasks>`. Ask only for what's missing: team (Magica or Merlin), Figma link, role, business value.
 3. **Present** the exact text to the user. Wait for explicit approval of that text.
-4. **Publish.** Spawn Publish with `user approved: …` plus the **exact approved text**. Publish posts it verbatim (Markdown → ADF via `agents/_systems/jira/md2adf.py`), never rewrites, and reports every key as a browse URL. Edits after approval → back to step 3.
+4. **Publish.** Spawn Publish with the handoff block (`delegate-subagents` → `references/publish-handoff.md`): one `user approved:` line per issue and per link or transition, plus the **exact approved text**. Publish posts it verbatim (Markdown → ADF via `agents/_systems/jira/md2adf.py`), never rewrites, and reports every key as a browse URL. Edits after approval → back to step 3.
 
 Anything that creates, edits, comments, assigns or transitions is a write and needs approval of the specific change; reads never do.
 </flow>
