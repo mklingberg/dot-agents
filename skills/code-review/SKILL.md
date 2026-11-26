@@ -94,7 +94,7 @@ After the summary, present Standards Part B under `## Surroundings`, in four gro
 
 ### 6. Apply what the user approves
 
-Skip if Part B reported nothing. Otherwise ask, via the ask-user tool with multi-select, which items to apply. Nothing is applied unasked.
+Skip if Part B reported nothing. Otherwise ask which items to apply (ask-user tool with multi-select if available). Nothing is applied unasked.
 
 - **Boy Scout** — hand each approved item to the `Implement` agent in Spec Mode (see `delegate-subagents`): one refactor commit per item (message per the project's rules), behaviour unchanged, the named tests green. Never rewrite existing commits to place it before the feature.
 - **Ledger** — write approved new entries, bumps and prunes to the ledger yourself, per DEBT-FORMAT.md. The ledger lives outside the repo: no commit.
