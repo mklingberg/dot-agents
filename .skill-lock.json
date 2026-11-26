@@ -75,9 +75,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/productivity/grilling/SKILL.md",
-      "skillFolderHash": "f0732035b8b1b60ae39454e4191caef32fa91903",
+      "skillFolderHash": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9",
       "installedAt": "2026-07-18T22:11:41.321Z",
-      "updatedAt": "2026-08-21T11:23:19.917Z"
+      "updatedAt": "2026-11-26T20:44:13.000Z"
     },
     "writing-for-agents": {
       "source": "mattpocock/skills",
@@ -114,10 +114,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "skillFolderHash": "de4236cf34757c4e9ea7afe78d46c023213ff254",
+      "skillFolderHash": "5fdd6cc53385395441910b026c72d71768e993d4",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-10-05T18:31:06.000Z",
-      "updatedAt": "2026-10-05T18:31:06.000Z"
+      "updatedAt": "2026-11-26T20:44:13.000Z"
     }
   },
   "dismissed": {
