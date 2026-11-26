@@ -140,9 +140,7 @@ which returns a root cause. The parent re-dispatches Implement with the fix.
   replies, stories/subtasks, every ticket transition, flag create/rollout. Main
   drafts the text (drafting skills in Config), the user approves the exact
   text, main pushes, then spawn Publish with the handoff block in
-  `references/publish-handoff.md` (one approval line per action+target, exact
-  text inline). Publish is default-deny,
-  trusts approval only from the spawn prompt, and echoes what it posted. Only
-  flag create and build re-queue are ungated (name the action in the prompt).
+  `references/publish-handoff.md`. Publish is default-deny,
+  trusts approval only from the spawn prompt, and echoes what it posted.
 - **Debug** — on Implement exits `verification-failed`, `stuck`, or `blocker`.
   Pick a fix, re-invoke Implement.
