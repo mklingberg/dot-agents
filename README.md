@@ -242,7 +242,7 @@ Git worktrees are handled by `orca` — Orca manages the worktrees under
 `orca` (router) and `orca-browser` are hand-rolled thin routers, deliberately not catalogued above.
 The real guides come version-matched from the binary via `orca skills get <name>`.
 They are not in `.skill-lock.json`. Never run `orca skills install`/`update`: that reinstalls
-the upstream `orca-cli`/`orchestration`/`computer-use` stubs.
+the upstream `orca-cli`/`orchestration`/`orca-computer-use` stubs.
 
 ## Locally modified upstream skills
 
